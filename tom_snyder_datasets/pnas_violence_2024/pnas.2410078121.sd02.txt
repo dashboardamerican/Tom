@@ -1,0 +1,411 @@
+###################################################################
+######## Snyder & Arkush | Sociopolitical Conflict & Sex ##########
+################ Data Transformation Script #######################
+###################################################################
+
+
+## 5/14/24
+## Thomas Snyder
+
+
+################ Table of Contents ###################
+
+## Section 1 - Data Read-in and Variable Assignment ##
+## Section 2 - Graphical Representation ##
+## Section 3 - Data Transformation and Assessment ##
+
+######################################################
+
+
+#### Section 1 - Data Read-in and Variable Assignment ####
+
+## Installing required package ##
+library(dplyr)
+library(scales)
+library(Epi)
+library(mgcv)
+
+
+## Importing data and checking for potential errors ##
+# trauma.dat <-
+#   read.csv(
+#     '/Users/thomassnyder/Desktop/Grad School/Research/Arkush Trauma/Data/Final/Trauma_new DB w antemortem nums 3_20_24-1.csv'
+#   ) # Imports trauma data from csv - data originally downloaded from https://www.cadb.pitt.edu/arkush/index.html. This is an earlier version of the data, up-to-date data can be found in the supplemental materials of this publication
+head(trauma.dat) # Checks to see if data formatting remained intact
+trauma.dat <-
+     read.csv(
+       '/Users/thomassnyder/Desktop/Supporting Information 2_EA.csv')
+
+
+## Variable name formatting and reassignment ##
+trauma.dat$Time.period <-
+  as.factor(trauma.dat$Time.period) # Sets time period as a factor
+plot(trauma.dat$Healed.wounds ~ trauma.dat$Time.period, las = 3) # Plots the number of head wounds as a function of archaeological time period; this doesn't have any analytical insight but checks to make sure data was properly imported
+trauma.dat$antemortem <-
+  trauma.dat$Adults.injured - trauma.dat$Adults.w.perimortem.inj # Creates a new column in the trauma.dat dataframe for the number of adults with antemortem injury
+trauma.dat$percent <-
+  (trauma.dat$Adults.injured / trauma.dat$N..adults.) * 100  #Ccreates a new column with the percent of cranial trauma (both categories) at each site
+trauma.dat$percent # Returns the new column - checking correct creation
+hist(trauma.dat$percent) # Plots a histogram of trauma.dat$percent; checking for potential errors
+trauma.dat$Environment <-
+  as.factor(trauma.dat$Environment) # Set environment variable as a factor
+trauma.dat$emp.odds.total <-
+  (trauma.dat$Adults.injured + 0.5) / ((trauma.dat$N..adults. - trauma.dat$Adults.injured) + 0.5) # Calculates the empirical odds of any form of trauma trauma for all adults
+
+
+## Sex related variable reassignment ##
+trauma.dat$Males.injured.percent <-
+  (trauma.dat$Males.injured / trauma.dat$N..males.) * 100 # Calculates percentage of males injured at each archaeological site
+hist(trauma.dat$Males.injured.percent) # Plots a histogram of trauma.dat$Males.injured.percent; checking for potential erros
+trauma.dat$Males.w.antemortem.injury <-
+  trauma.dat$Males.w.antemortem.injury #calculates number of males with antemortem injuries
+trauma.dat$Females.injured.percent <-
+  (trauma.dat$Females.injured / trauma.dat$N..females.) * 100 #calculates percentage of females injured at each archaeological site
+hist(trauma.dat$Females.injured.percent) #creates histogram to check previous assignment
+trauma.dat$N.males.uninjured <-
+  trauma.dat$N..males. - trauma.dat$Males.injured # Creates a new column as a measure of uninjured individuals for males
+trauma.dat$N.females.uninjured <-
+  trauma.dat$N..females. - trauma.dat$Females.injured # Creates a new column as a measure of uninjured individuals for males
+trauma.dat$male.w.antemortem.inj <-
+  trauma.dat$Males.w.antemortem.injury # Renames variables for consistent naming conventions
+trauma.dat$female.w.antemortem.inj <-
+  trauma.dat$Females.w.antemortem.inj# Renames variables for consistent naming conventions
+trauma.dat$emp.odds.males <-
+  (trauma.dat$Males.injured + 0.5) / ((trauma.dat$N..males. - trauma.dat$Males.injured) + 0.5) #creates a column in the dataframe for the empirical odds of Males experiencing any form of trauma
+trauma.dat$emp.odds.females <-
+  (trauma.dat$Females.injured + 0.5) / ((trauma.dat$N..females. - trauma.dat$Females.injured) + 0.5) #creates a column in the dataframe for the empirical odds of females experiencing any form of trauma
+trauma.dat.sex <-
+  subset(
+    trauma.dat,!is.na(trauma.dat$emp.odds.females) &
+      !is.na(trauma.dat$emp.odds.males) &
+      !is.na(trauma.dat$Mid.date)
+  ) # Subsets trauma database to remove NA values, assigns this to 'trauma.dat.sex.'
+trauma.dat.sex$emp.odds.total <-
+  (trauma.dat.sex$Adults.injured + 0.5) / (trauma.dat.sex$N..adults.) # Calculates the empirical odds of trauma for all individuals for which there's data on both sex and trauma
+
+
+## Date conversion ##
+trauma.dat$Mid.date <-
+  (trauma.dat$Start.date + trauma.dat$End.date) / 2 # Generates temporal mid-points for each archaeological site
+trauma.dat$Mid.date # Checks successful mid-point generation
+convert_BCE_to_BP <- function(date) {
+  # Convert the BCE date to BP
+  bp_date <-
+    1950 - as.numeric(sub("BCE|BC", "", date, ignore.case = TRUE))
+  return(bp_date)
+} # Writes function to convert BCE to BP, where BP is 'Before Present' and Present' is 1950 per Libby
+trauma.dat$BP <-
+  convert_BCE_to_BP(trauma.dat$Mid.date) # Applies function to mid date column
+trauma.dat$BP # Checks successful trauma generation
+
+
+
+
+#### Section 2 - Graphical Representation ####
+
+## Data handling to prepare for graphing ##
+trauma.dat.graphing <-
+  subset(
+    trauma.dat,!is.na(trauma.dat$Mid.date) &
+      !is.na(trauma.dat$Complexity) &
+      !is.na(trauma.dat$emp.odds.total) &
+      trauma.dat$emp.odds.total >= 0 &
+      trauma.dat$Complexity != "" &
+      trauma.dat$Complexity != "Ychsma"
+  ) # Creates a dataframe 'trauma.dat.graphing' which drops all individuals for which there is no information regarding time period or sociopolitical organization. We also drop 'Ychsma' related sites from this graph, as we lack a clear sociopolitical organizational cateogry for this archaeological culture.
+complexity_colors <-
+  c("midnightblue", "orchid1", "yellow") # This sets colors for the degrees of sociopolitical organization using color-blind friendly colors
+
+trauma.dat.graphing$Complexity <-
+  factor(trauma.dat.graphing$Complexity, levels = c(1, 2, 3)) # Converts types of sociopolitical organization into a factor
+trauma.dat <-
+  trauma.dat[order(-trauma.dat$N..adults.), ] # Orders the dataframe from smallest skeletal assemblage to largest. This serves to to minimize overlap of smaller skeletal assemblage on larger ones in the graph.
+
+## Plotting the unmodelled data ##
+tiff(filename = '~/Desktop/Plot.tiff', units = "cm", height = 14, width = 18, res = 300)
+{
+  plot(
+    x = trauma.dat.graphing$Mid.date,
+    y = log(trauma.dat.graphing$emp.odds.total),
+    type = "n",
+    bty = "n",
+    xlab = "Years BCE/CE",
+    ylab = "Odds of Cranial Trauma (Log Scaling)",
+    xaxt = "n",
+    yaxt = "n",
+    xlim = c(-3000, 1500),
+    ylim = c(log(1 / 40), log(6 / 1))
+  ) # Creates an empty graph for filling in later - without labels or axes
+  rect(
+    xleft = 1400,
+    xright = 1550,
+    ybottom = log(1 / 50),
+    ytop = log(4),
+    border = 0.1,
+    col = alpha("darkgrey", 0.2) # Creates a rectangle that highlights time period for differentiation
+  )
+  rect(
+    xleft = 500,
+    xright = 1000,
+    ybottom = log(1 / 50),
+    ytop = log(4),
+    border = 0.1,
+    col = alpha("darkgrey", 0.2) # Creates rectangle that highlights time period for differentiation
+  )
+  rect(
+    xleft = 0,
+    xright = -800,
+    ybottom = log(1 / 50),
+    ytop = log(4),
+    border = 0.1,
+    col = alpha("darkgrey", 0.2) #Creates a rectangle that highlights time period for differentiation
+  )
+  rect(
+    xleft = -1700,
+    xright = -2600,
+    ybottom = log(1 / 50),
+    ytop = log(4),
+    border = 0.1,
+    col = alpha("darkgrey", 0.2) #Creates a rectangle that highlights time period for differentiation
+  )
+  symbols(
+    x = trauma.dat.graphing$Mid.date,
+    y = log(trauma.dat.graphing$emp.odds.total),
+    circles = sqrt(trauma.dat.graphing$N..adults.),
+    inches = 0.2,
+    ylim = c(log(1 / 40), log(1 / 2)),
+    fg = "black",
+    bg = alpha(complexity_colors[trauma.dat.graphing$Complexity], 0.5),
+    add = TRUE
+  ) #  Adds in symbols representing skeletal assemblages to the graph. The x axis is time in CE/BCE, y is the log of the empirical odds of trauma for all adults, and the symbols represent skeletal assemblages, with circles are proportional to sample size of the assemblage.
+  rect(
+    col = 'white',
+    xleft = -3000,
+    xright = 2500,
+    ybottom = log(4.1),
+    ytop = log(8),
+    border = FALSE
+  )
+  text(250, log(5 / 1), 'EIP', col = 'white', cex = 1.3)
+  text(250, log(5 / 1), 'EIP') # Labels Early Intermediate Period re: Rowe's 1962 Chronology
+  text(800, log(5 / 1), 'MH', col = 'white', cex = 1.3)
+  text(750, log(5 / 1), 'MH') # Labels Middle Horizon re: Rowe's 1962 Chronology
+  text(1200, log(5 / 1), 'LIP', col = 'white', cex = 1.3)
+  text(1200, log(5 / 1), 'LIP') # Labels Late Intermediate Period re: Rowe's 1962 Chronology
+  text(1500, log(5 / 1), 'LH', col = 'white', cex = 1.3)
+  text(1500, log(5 / 1), 'LH') # Labels Late Horizon re: Rowe's 1962 Chronology
+  text(-400, log(5 / 1), 'EH', col = 'white', cex = 1.3)
+  text(-400, log(5 / 1), 'EH') # Labels Early Horizon re: Rowe's 1962 Chronology
+  text(-1250, log(5 / 1), 'IP', col = 'white', cex = 1.3)
+  text(-1250, log(5 / 1), 'IP') # Labels Initial Period re: Rowe's 1962 Chronology
+  text(-2150,
+       log(5 / 1),
+       'T Archaic',
+       col = 'white',
+       cex = 1.3)
+  text(-2150, log(5 / 1), 'T Archaic') # Labels Terminal Archaic Period re: Rowe's 1962 Chronology
+  text(-2850,
+       log(5 / 1),
+       'L Archaic',
+       col = 'white',
+       cex = 1.3)
+  text(-2850, log(5 / 1), 'L Archaic') # Labels the Late Archaic Period re: Rowe's 1962 Chronology
+  fit <- smooth.spline(trauma.dat.graphing$Mid.date, log(trauma.dat.graphing$emp.odds.total), spar = 0.85) # Fits a smooth.spline to the original data
+  n_boot <- 1000 # Sets a sample size of the bootstrap sampling
+  boot_fits <- matrix(NA, n_boot, length(fit$x)) # Creates an empty matrix for storing bootstrapped fits
+  
+  for (i in 1:n_boot) {
+    sample_indices <- sample(1:nrow(trauma.dat.graphing), replace = TRUE) # Samples rows from trauma.dat.graphing with replacement
+    sampled_data <- trauma.dat.graphing[sample_indices, ] # Stores the data from the sampled rows
+    boot_fit <- smooth.spline(sampled_data$Mid.date, log(sampled_data$emp.odds.total), spar = 0.85) # Fits a smooth.spline to the new sampled data 
+    boot_fits[i, ] <- predict(boot_fit, x = fit$x)$y # Stores the predicted values for the bootstrap fit
+  }
+  
+  ci_lower <- apply(boot_fits, 2, quantile, probs = 0.025) # Generates lower confidence interval for the bootstrapped fits 
+  ci_upper <- apply(boot_fits, 2, quantile, probs = 0.975)# Generates upper confidence interval for the bootstrapped fits 
+  lines(fit, col = 'tomato2', lwd = 2) # Adds the smooth.spline
+  lines(fit$x, ci_lower, col = 'tomato2', lwd = 1, lty = 2)
+  lines(fit$x, ci_upper, col = 'tomato2', lwd = 1, lty = 2)
+
+  polygon(c(fit$x, rev(fit$x)), c(ci_lower, rev(ci_upper)), col = alpha("tomato2",0.1), border = NA) # Shade the area between the confidence intervals
+  axis(
+    side = 1,
+    xlim = c(-3000, 200),
+    at = c(-3000,-2000,-1000, 0, 1000, 1550),
+    labels = c("-3000", "-2000", "-1000", "0", "1000", "1550")
+  ) # Adds an x axis in years BCE/CE
+  axis(
+    side = 2,
+    at = c(log(3 / 1), log(1 / 1), log(1 / 3), log(1 / 9), log(1 / 27)),
+    labels = c("3:1", "1:1", "1:3", "1:9", "1:27")
+  ) # Adds a y axis, the log odds of violence for all adults.
+  title(main = 'Trauma over Time among Adults') # Adds a title for the graph
+  legend(
+    legend = c(
+      "Autonomous Communities",
+      "Regional Cultural Formations",
+      "States"
+    ),
+    fill = complexity_colors,
+    x.intersp = 0.5,
+    x = -3200,
+    y = log(3.99 / 1, ),
+    box.lty = 0,
+    bg = alpha('white', 0.8)
+  ) # Creates a legend in the top left corner of the graph. Colors correspond to the different categories of sociopolitical organization
+}
+dev.off()
+
+
+#### Section 3 - Data Transformation and Assessment ####
+
+# Creating an empty long-form dataframe for use filling by individual level data. One record for each individual, with single columns for injury and sex. This is required for the statistical models we use in another script.
+d.trauma.longform <- data.frame(
+  RecordID = numeric(0),
+  Site = character(0),
+  Longitude = numeric(0),
+  Latitude = numeric(0),
+  Source = character(0),
+  Culture = character(0),
+  Recode_soc_org = character(0),
+  Code.notes = character(0),
+  Atypical.context. = character(0),
+  Region = character(0),
+  Environment = character(0),
+  Time.period = character(0),
+  Period.code = numeric(0),
+  Start.date = numeric(0),
+  End.date = numeric(0),
+  Adults.injured = numeric(0),
+  N..adults. = numeric(0),
+  Adults.w.antemortem.inj = numeric(0),
+  Adults.w.perimortem.inj = numeric(0),
+  N..adults.observed.for.perimortem. = numeric(0),
+  Males.injured = numeric(0),
+  N..males. = numeric(0),
+  Males.w.antemortem.injury = numeric(0),
+  Males.w.perimortem.injury = numeric(0),
+  N..M.obs.for.perimortem. = numeric(0),
+  N.males.uninjured = numeric(0),
+  Females.injured = numeric(0),
+  N..females. = numeric(0),
+  Females.w.antemortem.inj = numeric(0),
+  Females.w.perimortem.inj = numeric(0),
+  N..F.obs.for.perimortem. = numeric(0),
+  N.females.uninjured = numeric(0),
+  Subadults.injured = numeric(0),
+  N..subadults. = numeric(0),
+  Healed.wounds = numeric(0),
+  Perimortem.wounds = numeric(0),
+  Notes = character(0),
+  male.w.antemortem.inj = numeric(0),
+  female.w.antemortem.inj = numeric(0),
+  Injury = character(0),
+  Sex = character(0)
+) # Creates empty dataframe
+
+## Iterating through the original data and transforming the data to an individual-level dataset. Notably, we drop all individuals from the data that do not have data on the type of cranial trauma received (antemortem vs. perimortem vs. none) and the osteological sex of the individual (male vs. female). ##
+
+
+for (assemblage.id in trauma.dat$RecordID) {
+  d.assemblage <-
+    trauma.dat[trauma.dat$RecordID == assemblage.id, ] # For each Record ID in trauma.dat, add rows in a new dataframe...
+  if (!all(is.na(d.assemblage$N..M.obs.for.perimortem)) &&
+      !all(is.na(d.assemblage$N..F.obs.for.perimortem))) {
+    if (!all(is.na(d.assemblage$N..M.obs.for.perimortem.))) {
+      # only if there were individuals from a given skeletal assemblage that were observed for perimortem trauma
+      
+      # Males with perimortem injury
+      if (!all(is.na(d.assemblage$Males.w.perimortem.injury))) {
+        #If males were observed for perimortem trauma...
+        d.assemblage$Injury <-
+          "peri" # This sets the outcome in the longer form database for perimortem trauma as 'Peri'
+        d.assemblage$Sex <-
+          "M" # This sets the outcome in the longer form database for males as 'M'
+        repeat_times <-
+          ifelse(
+            is.na(d.assemblage$Males.w.perimortem.injury),
+            0,
+            d.assemblage$Males.w.perimortem.injury
+          )
+        d.trauma.longform <-
+          rbind(d.trauma.longform, d.assemblage[rep(1:nrow(d.assemblage), repeat_times), ]) # Adds new rows to the longer dataframe for each male with perimortem trauma, keeping all of the relevant data per assemblage with each invidivual
+      } # The logic for the rest of the data transformation part of the coding follows this logic, so they are not commented.
+      
+      # Males with antemortem injury
+      if (!all(is.na(d.assemblage$male.w.antemortem.inj))) {
+        d.assemblage$Injury <- "ante"
+        d.assemblage$Sex <- "M"
+        repeat_times <-
+          ifelse(
+            is.na(d.assemblage$male.w.antemortem.inj),
+            0,
+            d.assemblage$male.w.antemortem.inj
+          )
+        d.trauma.longform <-
+          rbind(d.trauma.longform, d.assemblage[rep(1:nrow(d.assemblage), repeat_times), ])
+      }
+      
+      # Uninjured males
+      if (!all(is.na(d.assemblage$N.males.uninjured))) {
+        d.assemblage$Injury <- "none"
+        d.assemblage$Sex <- "M"
+        repeat_times <-
+          ifelse(is.na(d.assemblage$N.males.uninjured),
+                 0,
+                 d.assemblage$N.males.uninjured)
+        d.trauma.longform <-
+          rbind(d.trauma.longform, d.assemblage[rep(1:nrow(d.assemblage), repeat_times), ])
+      }
+    }
+    
+    if (!all(is.na(d.assemblage$N..F.obs.for.perimortem.))) {
+      # Females with perimortem injury
+      if (!all(is.na(d.assemblage$Females.w.perimortem.inj))) {
+        d.assemblage$Injury <- "peri"
+        d.assemblage$Sex <- "F"
+        repeat_times <-
+          ifelse(
+            is.na(d.assemblage$Females.w.perimortem.inj),
+            0,
+            d.assemblage$Females.w.perimortem.inj
+          )
+        d.trauma.longform <-
+          rbind(d.trauma.longform, d.assemblage[rep(1:nrow(d.assemblage), repeat_times), ])
+      }
+      
+      # Females with antemortem injury
+      if (!all(is.na(d.assemblage$female.w.antemortem.inj))) {
+        d.assemblage$Injury <- "ante"
+        d.assemblage$Sex <- "F"
+        repeat_times <-
+          ifelse(
+            is.na(d.assemblage$female.w.antemortem.inj),
+            0,
+            d.assemblage$female.w.antemortem.inj
+          )
+        d.trauma.longform <-
+          rbind(d.trauma.longform, d.assemblage[rep(1:nrow(d.assemblage), repeat_times), ])
+      }
+      
+      # Uninjured females
+      if (!all(is.na(d.assemblage$N.females.uninjured))) {
+        d.assemblage$Injury <- "none"
+        d.assemblage$Sex <- "F"
+        repeat_times <-
+          ifelse(
+            is.na(d.assemblage$N.females.uninjured),
+            0,
+            d.assemblage$N.females.uninjured
+          )
+        d.trauma.longform <-
+          rbind(d.trauma.longform, d.assemblage[rep(1:nrow(d.assemblage), repeat_times), ])
+      }
+    }
+  }
+}
+
+
+# Write the long-form data set for analysis to a csv file.
+write.csv(d.trauma.longform, file = "/Users/thomassnyder/Desktop/trauma_longform_for_modeling.csv", row.names = FALSE)
+

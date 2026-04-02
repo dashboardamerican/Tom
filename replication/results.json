@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-03-27T21:25:36.763230+00:00",
+  "bootstrap_iterations": 300,
+  "seed": 42,
+  "plos": {
+    "mean_detection_rate": 0.09263138865160415,
+    "mean_false_positive_rate": 0.20055921302471263,
+    "undergrad_detection_rate": 0.04624542124542125,
+    "grad_detection_rate": 0.09294871794871795,
+    "phd_detection_rate": 0.13965201465201466,
+    "supplement_total_delta": 99
+  },
+  "quaternary": {
+    "mean_rows": 44,
+    "mean_converged": true,
+    "sd_rows": 44,
+    "sd_converged": true,
+    "highland_or_per_10cm_decrease": 2.5273828089105437,
+    "highland_bootstrap_q025": 1.5057746193735173,
+    "highland_bootstrap_q975": 4.530950606034131
+  },
+  "pnas": {
+    "sites": 119,
+    "weighted_rows": 406,
+    "state_female_peri_probability": 0.012080142612812976,
+    "state_female_peri_q025": 0.003988558458426396,
+    "state_female_peri_q975": 0.021985025331440353,
+    "state_male_peri_probability": 0.0451171424683682,
+    "state_male_peri_q025": 0.022201378254554687,
+    "state_male_peri_q975": 0.06897865194199417
+  }
+}

@@ -1,0 +1,1095 @@
+Quaternary Research (2023), 115, 109–119
+doi:10.1017/qua.2023.23
+
+Research Article
+
+Climate change intensified violence in the south-central Andean
+highlands from 1.5 to 0.5 ka
+Thomas J. Snydera
+
+and Randall Haasb
+
+a
+
+Department of Anthropology, Evolutionary Wing, University of California, Davis, One Shields Avenue, Davis CA, 95616, USA and bDepartment of Anthropology,
+Wayne State University, 656 W Kirby St, Detroit, MI 48202
+
+Abstract
+The archaeology of the pre-contact Andes provides an ideal study of human responses to climate change given the region’s extreme climatic
+variability, excellent archaeological preservation, and robust paleoclimate records. We evaluate the effects of climate change on the frequency of interpersonal violence in the south-central Andes from ca. 1.5–0.5 ka (AD 470–1540) by comparing incidents of skeletal trauma
+observed among 2753 crania from 58 sites to rates of ice accumulation at the Quelccaya Glacier. We find that, in the highlands, the odds of
+identifying inter-personal violence increase on average by a multiplicative factor of 2.4 (1.8–3.2; 95% C.I.) for every 10-centimeter decrease
+in annual ice accumulation. Our statistical analysis does not detect a relationship between ice accumulation and interpersonal violence rates
+among coastal or mid-elevation populations. This disparity likely resulted from variable economic and sociopolitical strategies at different
+elevations. The failure of rain-fed agriculture during periods of drought and concomitant dissolution of organizing polities likely predisposed highland populations to socioeconomic stress and violent competition for limited resources. Conversely, diversity among lowland
+and midland economies may have buffered against the effect of drought.
+Keywords: Climate change; violence; bioarchaeology; adaptation; collapse
+(Received 21 February 2023; accepted 30 April 2023)
+
+INTRODUCTION
+Anthropogenic climate change has begun to create immediate
+problems for human populations, ranging from increased wildfire
+frequency to reduced growing seasons for staple crops (Skarbø
+and VanderMolen, 2016; Allen et al., 2019). Many scholars and
+agencies predict that one of the primary consequences of rising
+global temperatures will be an increase in the prevalence of interpersonal violence (Anderson and DeLisi, 2011; Caruso et al.,
+2016; Mares and Moffett, 2016; Levy et al., 2017; Robbins
+Schug, 2020). Recent sociological studies observed upticks in
+direct interpersonal violence associated with rising global temperatures in modern contexts (Anderson and DeLisi, 2011; Mares
+and Moffett, 2016; Levy et al., 2017). For example, Mares and
+Moffett (2016) note that global homicide rates increased by an
+average of 6% for each degree of increase in average annual temperature (Celsius).
+The extent to which such relationships apply across variable
+ecological and cultural contexts remains poorly understood.
+Sociological studies and the human securities literature operate
+at limited timescales and within cultural contexts shaped principally by European colonialism and global markets (Robbins
+Schug et al., 2019; Robbins Schug, 2020; Rockman and Hritz,
+
+Corresponding author: Thomas J. Snyder; Email: tjsnyder@ucdavis.edu
+Cite this article: Snyder TJ, Haas R (2023). Climate change intensified violence in the
+south-central Andean highlands from 1.5 to 0.5 ka. Quaternary Research 115, 109–119.
+https://doi.org/10.1017/qua.2023.23
+
+2020). The cultural breadth and temporal depth of archaeology
+provide a means of investigating the diverse ways that humans
+respond to climatological changes more broadly (Douglass and
+Cooper, 2020; Burke et al., 2021). Bioarchaeological research is
+uniquely situated to evaluate questions about the effects of climatological fluctuations on human behaviors. Life experiences manifest themselves in the skeleton through a process of embodiment,
+potentially reflecting disease, violence, and malnutrition, or lack
+thereof. Through various biological and cultural processes, the
+social and physical environments are transcribed on the skeleton
+(Walker, 2001; Armelagos, 2003; Sofaer, 2006; Larsen and Walker,
+2010; Agarwal and Glencross, 2011; Tung, 2021).
+Violence is a complicated topic and often difficult to define.
+The World Health Organization (WHO) broadly defines violence
+as “The intentional use of physical force or power, threatened or
+actual, against oneself, another person, or against a group or community, that either results in or has a high likelihood of resulting
+in injury, death, psychological harm, maldevelopment or deprivation” (Krug et al., 2002, p. 1084). Alternatively, Francis Galtung
+(1969) conceived of violence as tripartite, consisting of direct violence, structural violence, and cultural violence. While structural
+and cultural violence can be subtle and invisible (Farmer, 2004),
+only direct violence takes the form of readily visible interpersonal
+assault (Galtung, 1969).
+Within the archaeological record, evidence for the different
+types of violence can take numerous forms, including cranial fractures, paleopathological lesions indicative of metabolic stress, and
+stable isotope signatures indicative differential access to important
+
+© University of Washington. Published by Cambridge University Press, 2023. This is an Open Access article, distributed under the terms of the Creative Commons Attribution licence
+(https://creativecommons.org/licenses/by/4.0/), which permits unrestricted re-use, distribution, and reproduction in any medium, provided the original work is properly cited.
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+110
+
+foodstuffs (Walker, 2001; Tung, 2021). These forms of evidence
+often point to events of direct and structural violence among
+past populations (Klaus and Tam, 2009). Additionally, violence
+is not necessarily limited to events that affect living persons
+directly. One example of post-mortem structural violence includes
+the dissection of deceased individuals interred in cemeteries
+belonging to subaltern communities by medical schools in the
+nineteenth century (Nystrom, 2014; Nystrom et al., 2017).
+Within Andean contexts, another form of violence includes the
+sacrifice of human individuals by slitting the throat or strangulation—as is seen in Moche, Chimú, and Inka contexts (Verano,
+2008; Faulbaum, 2011; Prieto et al., 2019).
+As one of the most environmentally variable landscapes in the
+world, the South American Andes, presents an ideal opportunity
+to investigate how people respond and adapt to rapid climatological change and environmental variation. People have inhabited
+the extreme environments of the Andes for at least 13,000 years
+(Lindo et al., 2018; Contreras, 2022; Fiedel, 2022). They rapidly
+developed an impressive suite of cultural and biological adaptations leading to a number of diverse archaeological cultures and
+traditions (Dillehay and Kolata, 2004; Silverman and Isbell,
+2008; Malpass, 2016; Lindo and DeGiorgio, 2021). To facilitate
+discussion of the diversity of archaeological cultures in the
+Andes, archaeologists have divided time periods into ‘horizons’
+of widespread sociopolitical organization and relative cultural
+homogeneity, and culturally differentiated ‘intermediate periods’
+between horizons (Rowe, 1962). This analysis is specifically concerned with the Andean middle horizon and late intermediate
+period.
+The Andean middle horizon (MH), ca. 1.5–1.0 ka (AD 500–
+1000), saw the rise of the first states in the Andes—Wari and
+Tiwanaku (Isbell and Schreiber, 1978; Janusek, 2004, 2008;
+Isbell, 2008; Nash, 2019; Williams and Nash, 2021). Previous
+research showed clear evidence for interpersonal violence during
+this period (Tung, 2012; Arkush and Tung, 2013). The Wari
+Empire is thought to have engaged in numerous episodes of violent conquest, an aspect of their culture mirrored in the bioarchaeological and archaeological records through the prevalence of
+skeletal trauma during periods of expansion and militaristic iconography on Wari ceramics (Williams, 2002; Schreiber, 2004;
+Tung, 2007; Arkush and Tung, 2013). Trophy heads are frequently found at sites in the Wari heartland, and isotopic evidence compellingly suggests that these trophy heads were the
+victims of conquered communities (Williams, 2002; Tung,
+2008a; Tung and Knudson, 2008). Conversely, Tiwanaku traditionally has been thought to have exerted its sphere of influence
+more subtly, taking a “Zen road to statecraft” (Janusek, 2008,
+p. 287) with cultural hegemony diffusing via multi-regional
+exchange networks. However, recent bioarchaeological studies
+have begun to complicate the image of Tiwanaku’s peaceful hegemony, with some middle horizon archaeological sites within
+Tiwanaku’s sphere of influence revealing evidence of direct interpersonal violence (Torres-Rouff et al., 2015; Becker and Alconini,
+2018; Blom and Couture, 2018).
+The abandonment of Wari and Tiwanaku sites at the end of
+the middle horizon has been the subject of debate. Despite
+impressive monumental architecture and the wide-scale regional
+influence wielded by these states, their influence receded and vanished almost entirely by ca. 1.0 ka (AD 1000). Interestingly, this
+sociopolitical unravelling occurred slightly after the onset of the
+Medieval Climate Anomaly (MCA), a centuries-long global
+climate perturbation that occurred from ca. 1.05–0.70 ka
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+T.J. Snyder and R. Haas
+
+(AD 950–1300) (Lüning et al., 2019). Previous research demonstrated that the MCA broadly affected human behavior around
+the world. For example, bioarchaeological meta-analyses indicate
+that there was a sharp increase in violence among foragers
+throughout what is now the state of California during this period
+(Schwitalla et al., 2014; Allen et al., 2016). Closer to the study
+region, the MCA likely had consequences for Indigenous populations within the Amazon Basin, as indicated by increased rates of
+interpersonal violence (Neves, 2009; Moraes and Neves, 2012)
+and site abandonment during this time frame (Riris, 2019; Bush
+et al., 2021).
+Within the Andes, some scholars argue that enduring drought
+caused by the MCA may have played a causal role in the decline of
+Wari and Tiwanaku (Binford et al., 1997; Kolata et al., 2000).
+According to the model, this drought undermined Tiwanaku’s
+agricultural economy, which is adapted to relatively wet conditions adjacent to Lake Wiñaymarka on the Andean Altiplano.
+Drought-induced resource scarcity appears to have further jeopardized critical cycles of reciprocity and exchange between
+Tiwanaku elites and commoners (Janusek, 2019). The undermining of this inter-class trust destabilized the Tiwanaku sociopolitical and cultural system (Ortloff and Kolata, 1993; Binford et al.,
+1997; Moseley, 1999; Kolata et al., 2000; Janusek, 2008). Other
+scholars suggest that drought was unlikely to have affected agricultural productivity (Erickson, 1999), or that the temporal resolution of paleoclimatological reconstructions and radiocarbon do
+not permit strong claims regarding the effect of climate change on
+Tiwanaku’s sociopolitical stability (Marsh et al., 2021).
+Although the potential drivers of Wari sociopolitical collapse
+have not been systematically investigated, bioarchaeological evidence demonstrates that the immediate aftermath of collapse
+was a violent time within the Wari heartland of the Ayacucho
+Basin, perhaps indicating a backlash against elite groups perceived
+as being responsible for the difficult times (Williams, 2002;
+Finucane et al., 2007; Tung, 2012). The period after the collapse
+of Wari and Tiwanaku, and before the rise of the Inka Empire,
+is termed the late intermediate period (LIP), ca. 1.0–0.6 ka (AD
+1000–1400), and is frequently characterized as a period of unrest
+and violence suggesting something of a cultural “collapse” across
+the MH–LIP transition (Covey, 2008; Arkush and Tung, 2013).
+Sociopolitical ‘collapse’ is not a simple process. Nor is ‘collapse’ a particularly fitting word to describe the destabilization
+of the Wari and Tiwanaku as sociopolitical hegemonies during
+the Andean Middle Horizon when one considers that these cultural traditions persisted, albeit in different forms. Resilience theory presents a more apt framework for thinking about the nature
+of societal reorganization (van der Leeuw and Redman, 2002).
+Borrowed from ecology, resilience theory posits that human societies function similarly to natural systems—moving through
+adaptive cycles over time (Redman, 2005). These cycles include
+exploitation, in which rapid expansion is emphasized; conservation, characterized by the slow storage of energy and material in
+increasingly organized structures; release, what archaeologists
+broadly understand as collapse; and finally, reorganization in
+which human societies develop new social systems and methods
+of adaptation (Holling and Gunderson, 2002). Importantly,
+although the process is cyclical, reorganization entails movement
+to new socioeconomic forms that retain some characteristics of
+earlier ones. Within this framework, the people living towards
+the end of the Middle Horizon within the Wari and Tiwanaku
+hegemony likely separated themselves from their spheres of influence in something of a release phase. This is exemplified in the
+
+Climate change intensified Andean violence, 1.5–0.5 ka
+
+Moquegua Valley where a new cultural style of settlement, known
+as Tumilaca, emerged during the end of the Middle Horizon.
+Associated with Tiwanaku style architecture but lacking
+Tiwanaku iconography, these individuals were descendants—cultural, biological, or both—of those who abandoned Tiwanaku colonies (Sutter and Sharratt, 2010).
+The hypothesis that environmental conditions may have
+affected the frequency of interpersonal violence in the Andes is
+supported by recent quantitative research by McCool et al.
+(2022a), who identified a positive relationship among interpersonal violence, altitude, and altitudinal variation. They argued
+that the increased marginality of high-altitude environments,
+caused by hypoxic conditions and extremely low temperatures,
+reduced the carrying capacity of the environment and motivated
+violent competition over scarce resources.
+In a more region-specific study, McCool et al. (2022b) found
+that violence rates in the Nazca highlands were, counter to expectation, greatest during periods of elevated precipitation. The
+authors hypothesized that the increased precipitation may have
+acted as a pull factor—drawing more people to the area than
+the environment could support (McCool et al., 2022b). These
+findings conflict with findings from other world regions indicating increased violence associated with increasingly dry conditions
+(Allen et al., 2016; Schwindt et al., 2016). The Nazca case shows
+that human responses to climate change can be highly variable
+with micro-ecologies and socio-political contexts influencing outcomes within macro-ecological conditions.
+The study presented here offers a systematic evaluation of the
+hypothesis that drought and climatological instability drove interpersonal violence throughout the south-central Andes. Thus,
+the study presents a meso-scale analysis that spans multiple cultural regions within the south-central sub-region of the Andes.
+Following on these previous findings, we hypothesize that the
+highest incidences of cranial trauma in the south-central Andes
+occurred during periods of drought and climatological instability,
+particularly during the LIP. We therefore expect to observe that,
+on average, increased rates of violent trauma in the highlands corresponded to decreased and more variable ice accumulation rates.
+Additionally, we evaluate the relationship between climate and
+violence proxies across an elevational gradient in order to assess
+the extent to which these dynamics apply in different ecological
+contexts.
+
+111
+
+indicators of violence in the Andes (Arkush and Tung, 2013;
+Tung, 2021; McCool et al., 2022b), which allows for relatively reliable comparison of many samples examined by different analysts.
+For each burial assemblage, we record archaeological age and
+elevation. Archaeological age is expressed as the range of dates
+for a given skeletal assemblage as determined by the original
+authors of the respective publications. Although AMS radiocarbon dates for each individual would be preferable, such specificity
+is unavailable for most samples. When possible, we separate
+archaeological sites by dated skeletal assemblage. We classify burials into one of three elevation categories defined as follows: coastal
+as 0–500 m asl, mid-elevation as 501–3500 m as., and highland as
+>3500 m asl. For each burial or burial assemblage, we compile
+published geolocations for elevation zone assignment.
+The trauma variable for a given cranium is coded as ‘1’ for the
+presence of one or more lesions indicative of antemortem trauma
+or fractures indicative of perimortem trauma, or ‘0’ for the lack
+of such evidence for cranial trauma. Information regarding estimated age at death, injury recidivism, type of trauma (perimortem
+versus antemortem), and fracture location is not a component of
+this study. Bioarchaeological studies investigating the extent and
+effect of these aspects of interpersonal violence are important for
+our understanding of the varied forms of violence in the archaeological past of the Andes. However, while these and other variables
+certainly can affect the probability that an individual has experienced violent trauma, for the purpose of this study we assume
+that our sample reflects a random demographic cross-section of
+the overall population. As a general approach, we exclude any
+assemblages that are clearly biased toward a particular demographic
+group, such as child sacrifice or male warrior cemeteries, which are
+known from the Andes.
+Climate data
+
+To evaluate the relationship between climate and violence in the
+south-central Andes, we compile published bioarchaeological
+data on cranial trauma from the region (Fig. 1) and compare
+these observations to ice-accumulation data, which serve as a
+paleoclimatological proxy for precipitation. Here, we describe
+our proxy data for inter-personal violence and precipitation and
+our statistical methods for evaluating their relationship.
+
+Climatological data for the period of interest comes from the
+Quelccaya glacial ice cores (Fig. 2; Thompson et al., 1985).
+Seasonal cycles of aridity and moisture during the austral summer
+and moisture during the austral winter influence the amount of
+dust in the local atmosphere (Thompson et al., 1985; Bird et al.,
+2011). This seasonal flux of dust is preserved in glacial sediments,
+creating rings analogous to those found in the tree samples. Each
+cycle represents a single year, preserving a record of hydrological
+cycles in the Andes. By measuring the thickness of each cycle,
+paleoclimatologists can infer net annual snow accumulation,
+which is a direct measure of annual precipitation (Thompson
+et al., 1985).
+Mean annual ice accumulation for each skeletal assemblages is
+assigned by taking the average annual ice accumulation for the
+temporal range of any given site assemblage. Variance in annual
+ice accumulation for each skeletal assemblages is assigned by taking the standard deviation in annual ice accumulation for the
+temporal range of any given site assemblage.
+
+Trauma data
+
+Statistical analysis
+
+In this analysis, we limit the scope of our investigation to patterns
+of direct interpersonal forms of violence in which an individual is
+physically harmed by another. Such violent encounters can—but
+do not always—manifest as perimortem or antemortem fractures
+in the crania. Violence also can manifest in post-cranial regions,
+but we limit our analysis because cranial traumas are frequently
+well preserved and are the most consistently documented
+
+To evaluate the relationship between the frequency of cranial
+trauma among skeletal populations and changes in environmental
+conditions we construct two generalized linear mixed models
+(GLMM) using the logit function with cranial trauma as a binary
+response variable and ice accumulation as a continuous predictor
+variable. In our first GLMM, we model the interaction of mean
+annual ice accumulation and elevational zone as the predictor
+
+METHODS
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+112
+
+T.J. Snyder and R. Haas
+
+Figure 1. The south-central Andes and sites included in this study. Contour lines present at 500 m asl and 3000 m asl, defining the coastal, mid-elevation, and
+highland samples (U.S. Geological Survey, 2010).
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+Climate change intensified Andean violence, 1.5–0.5 ka
+
+113
+
+Figure 2. Quelccaya snow accumulation rates over time (Thompson et al., 1985). Dashed black line indicates average yearly ice accumulation. EIP = early intermediate period, MH = middle horizon, LIP = late intermediate period, and LH = late horizon/Inka imperial period.
+
+variables, the frequency of cranial trauma as our response variable, and archaeological site as a random effect. Mean annual
+ice accumulation is specified for the date range of each assemblage
+examined. In our second GLMM, we model standard deviation in
+annual ice accumulation as the predictor variable, the interaction
+between the frequency of cranial trauma and elevational zone as
+our response variable, and archaeological site as a random effect.
+The examination of site assemblages runs a risk of finding spurious results due to site-based autocorrelation. GLMM allows us
+to control for this confound by identifying unique intercepts for
+each archaeological site, controlling for the effects of idiosyncratic
+cultural practices and contexts that generate additional sources of
+variability (Bates et al., 2003). Holding archaeological site as a
+random effect thus buffers against any specific archaeological
+site with an abnormally high or low frequency of samples from
+skewing the results. We use a GLMM to adjust and correct for
+the over-dispersion that would occur without inclusion of a random effects variable in the model. All statistical analyses were
+conducted in the R statistical computing environment using the
+lme4 and lmerTest packages (Bates et al., 2003; Kunzetsova
+et al., 2017; R Core Team, 2019). The code used for statistical
+analysis is available in supplemental material 1, and all data
+used in the project are available in supplemental material 2.
+RESULTS
+Our data compilation resulted in bioarchaeological data from 29
+publications for a sample of 4045 individuals from 58 sites spanning 1070 years in the south-central Andes (see Fig. 1; (Fouant,
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+1984; Blom and Bandy, 1999; Kellner, 2002; de la Vega et al.,
+2005; Torres-Rouff et al., 2005, 2015, 2018; Lessa and de Souza,
+2006; Tung, 2007, 2008c, 2012, 2014a; Andrushko et al., 2009;
+Cagigao, 2009; Andrushko and Torres, 2011; Kurin, 2012;
+Arkush and Tung, 2013; Whalen, 2014; Juengst and Skidmore,
+2016; Kurin et al., 2016; Juengst et al., 2017; Lowman et al.,
+2019; Juengst, 2020; McCool, 2020; Scaffidi and Tung, 2020;
+Torres-Rouff, 2020; Bey et al., 2021). Unfortunately, disturbances
+to the dust cycles limit the temporal range of the paleoclimate
+record to ca. 1.5 ka (AD 470) to present (see Fig. 2), reducing
+the sample to 2753 crania from 49 sites (Table 1).
+Our first model reveals a strong negative relationship between
+annual ice accumulation and the frequency of cranial trauma,
+which is driven entirely by the highland sub-population
+(Fig. 3). In the highlands, the odds of observing evidence of interpersonal violence increase on average by a multiplicative factor of
+2.4 (1.8–3.2; 95% C.I.) for every 10-centimeter decrease in annual
+ice accumulation at the Quelccaya Glacier. In contrast, the model
+fails to find a relationship between average annual ice accumulation and interpersonal violence within the coastal or middle elevation sub-populations in the sample. The sum of squared
+Pearson residuals is considerably less than the number of records,
+and a scatterplot of the Pearson residuals and predicted values
+produces non-anomalous values, indicating high goodness of fit
+between the model and data (see supplemental materials 2).
+Our second GLMM fails to detect a relationship between
+Quelccaya ice accumulation variance and the frequency of interpersonal violence, leading us to reject our hypothesis for a relationship between climatic variance and violence.
+
+114
+
+T.J. Snyder and R. Haas
+
+Table 1. Cranial trauma and precipitation by archaeological period. EIP = early intermediate period, MH = middle horizon, LIP = late intermediate period, LH = late
+horizon/Inka Imperial period.
+
+trauma rate
+
+ice
+accumulation/year
+(cm)
+
+Period
+
+dates (AD)
+
+n (individuals)
+
+n (sites)
+
+mean
+
+95% range
+
+mean
+
+sd
+
+EIP
+
+0–500
+
+415
+
+6
+
+0.16
+
+0.05–0.67
+
+1.34
+
+0.3
+
+MH
+
+500–1000
+
+2034
+
+28
+
+0.18
+
+0.02–0.42
+
+1.41
+
+0.41
+
+LIP
+
+1000–1400
+
+1156
+
+22
+
+0.32
+
+0.00–0.85
+
+1.25
+
+0.32
+
+LH
+
+1400–1476
+
+440
+
+4
+
+0.15
+
+0.00–0.32
+
+1.36
+
+0.27
+
+DISCUSSION
+This study examined the relationship between precipitation and
+interpersonal violence within the south-central Andes from ca.
+1.5–0.5 ka (AD 470–1540). Comparing bioarchaeological data
+on crania trauma from 2753 individuals to paleoclimatological
+data from the Quelccaya Glacier, we found that decreased precipitation predicts increased rates of cranial trauma. This observation
+suggests that climate change exerted a significant effect on rates of
+interpersonal violence in the region. This effect was restricted to
+the highland mortuary populations where the odds of archaeologically detectable inter-personal violence increased on average by a
+multiplicative factor of 2.4 (1.8–3.2; 95% C.I.) for every
+10-centimeter decrease in annual ice accumulation at the
+
+Quelccaya Glacier. Surprisingly, we did not find support for the
+hypothesis that climatic variance affected rates of violence.
+Rather, these results indicate a relationship in which precipitation
+influenced violence within the highland contexts, and that individuals in coastal and mid-elevation regions were either unaffected by environmental changes or opted for non-violent
+solutions to the challenges posed by the MCA.
+Perhaps the most likely explanation for the relationship
+between violence and precipitation in the highlands is conspecific
+competition over limited resources during times of resource scarcity. Other archaeological studies have reported a similar correlation between climatological conditions and interpersonal violence
+in the Andean highlands (Torres-Rouff, 2020; McCool et al.,
+
+Figure 3. Generalized linear mixed model results, predicting cranial trauma as a function of mean annual precipitation by altitudinal zone. We observe an inverse
+relationship between interpersonal violence and precipitation within highland contexts, but not mid-elevation or coastal contexts. The frequency of violence ranges
+from 0–1, where 0 = total lack of violence and 1 = evidence of violence throughout the entirety of the skeletal assemblage. Dots indicate archaeological sites, with
+dot size indicating sample size, which ranges from 5–277. Lines represent relationship between annual ice accumulation the frequency of cranial trauma, with gray
+ribbons represent standard error ranges, and dot sizes represent sample size per archaeological site.
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+Climate change intensified Andean violence, 1.5–0.5 ka
+
+2022a, c). The ostensible mechanism behind this relationship is
+that the MCA drought undercut agricultural production in high
+elevation environments (Binford et al., 1997; Kolata et al., 2000;
+Flores et al., 2011; Arnold et al., 2021). This resource depletion
+would have stranded high elevation populations above carrying
+capacity. As resources grew scarce, violent competition would
+have served as a potential response. This Malthusian explanation
+does not, of course, explain all of the variability within the data,
+but instead offers a potential causal mechanism by which
+decreased precipitation may have led to increased interpersonal
+violence rates, on average, within high elevation environments
+in the south-central Andes. It is thus possible to recognize these
+broader trends in drought response while simultaneously recognizing response variation around the mean. One such example
+is the Molino-Chilacachi skeletal assemblage, which despite
+being located at a high elevation during a period low precipitation,
+only exhibits a trauma rate of 14.6%, which is 24% below the predicted mean of 38.6% (de la Vega et al., 2005).
+It is possible that at least some populations within the high elevation environments did not view mobility as a viable option for
+coping with climate change-induced resource stress, whether due
+to circumscription or cultural ties to landscapes. Within many ethnographic accounts from the Andes, the landscape is not ontologically framed as an inanimate background, but rather an active
+social participant in the world (Sillar, 2009; De la Cadena, 2010;
+Allen, 2012). Similarly, in many Andean cosmologies, ancestors
+and the deceased are considered active participants in the world
+and important members of the community (Tung, 2014b). If
+archaeological populations held cosmological beliefs about the
+physical landscape and buried ancestors in ways that are comparable to those observed in the ethnographic record, leaving the
+drought-stricken altiplano may have been an unacceptable solution
+for many. In short, the economic benefits of abandoning their
+landscape and ancestors may not have exceeded the cultural costs.
+For those people who did perceive mobility as an acceptable
+solution to drought-induced resource scarcity, migration towards
+wetter regions may not have completely alleviated metabolic stress
+or conspecific competition over agricultural resources. McCool
+et al. (McCool et al., 2022b) argued that the increased precipitation in the Nazca highlands may have acted as a pull factor, drawing more people to the area than the environment could support,
+leading to conflict over scarce resources. That these findings contradict each other requires explanation. One possibility is that the
+relationship between increased precipitation and violence within
+the Nazca region only occurred due to broader regional drought.
+If not for the unusually dry conditions experienced throughout
+the Andes during this time, highly populated areas may not
+have appealed to mobile populations. Alternatively, it is possible
+that internal social factors created variable responses in different
+regions of the Andes.
+The differential outcomes between the lowlands and highlands
+also require explanation and additional research. We hypothesize
+a few possible explanations here, the first of which is migration.
+Mobility has been documented frequently within the ethnographic and archaeological record as a response to environmental
+and social stressors (Kelly, 1992). Although migration is an easier
+strategy for foragers to employ in response to food shortages and
+drought, sedentary agriculturalists may find such solutions less
+tractable, though not impossible, given elevated territoriality
+(Kelly, 1983, 1992; Pestle et al., 2015). The long history of interaltitude mobility studies and numerous stable isotope analyses
+may demonstrate that inter-regional mobility among sedentary
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+115
+
+Andean populations was indeed feasible (Murra, 1972; Blom
+et al., 1998; Tung, 2008b; Chala-Aldana et al., 2018). For example,
+genetic evidence indicates population movement from the
+Altiplano towards the Nazca Highlands, coinciding with highland
+drought and comparative moisture in the Nazca region (Mächtle
+and Eitel, 2013; Fehren-Schmitz et al., 2014). Furthermore, this
+influx of migrants may have resulted in increased interpersonal
+violence (McCool et al., 2022b). However, this seems unlikely
+for the majority of the south-central Andes given the apparent
+lack of increase in violence in the lower elevations during periods
+of drought.
+Alternatively, it is possible that the MCA posed little real economic threat for coastal and middle elevation populations. The
+cold waters of the Perú Current foster some of the richest fisheries
+in the world, and lomas fogs are capable of supporting a high volume of plant life sufficient for agricultural productivity and camelid pastoralism (Tomczak, 2003; Lozada et al., 2005; Reitz et al.,
+2008; Beresford-Jones et al., 2015; Baitzel and Rivera Infante,
+2019). Moreover, hydrologic flows of the mid- and low-elevation
+zones may be less sensitive to highland drought at short time
+scales given that they are partially charged by groundwater,
+which smooths temporal variation in hydrologic systems, thus
+allowing for greater continuity in agricultural production.
+Mid-elevation communities may have been ideally positioned to
+engage in interregional trade and benefited from ease of access
+to multiple altitudinal zones. Finally, populations may have
+opted to absorb climate stress through other means—opting to
+weather the challenges of drought-induced resource scarcity
+rather than resort to violent competition. These combined effects
+may have been sufficient to buffer against drought-induced
+resource scarcity, limiting conspecific competition. Supporting
+this model, during the MCA we see the development and flourishing of coastal polities throughout the Andes such as Chimú in the
+north coast and Chiribaya in the south. In contrast, highland
+communities faced considerable balkanization and high levels of
+interpersonal violence (Buikstra and Lozada, 2002; Zaro and
+Alvarez, 2005; Covey, 2008; Tung, 2012; Cutright, 2015).
+Cross-cultural studies of modern populations observe numerous behavioral changes accompanying elevated resource stress. In
+particular, scholars observe tighter maintenance of social norms,
+an increase in the belief of supernatural agents manipulating
+weather, and increased sharing practices (Ember et al., 2018;
+Skoggard et al., 2020). However, these studies are necessarily limited to comparatively small windows of time, with 25 years serving as the longest time interval examined. Future research should
+address which, if any, of these responses to environmentally
+induced resource stress were employed within the south-central
+Andes during the LIP.
+It is important to note that while violence is most often associated with aggression, harm, and broadly negative connotations
+in modern contexts, the anthropological literature informs of
+broader connotations within other cultural contexts. For example,
+violence is often an important aspect of the formation of masculinity and male identities (Martin, 2021; Tung, 2021), attaining
+social status (Scaffidi and Tung, 2020), an important aspect of
+social cohesion and enforcing social norms in the forms of witchhunts (Martin and Harrod, 2020), and a factor in releasing intercommunity tensions in the form of tinku fights in the Andes
+(Alarcón, 2004; Tung, 2007). Nonetheless, such forms of violence
+having a specific ritual, spiritual, or social function does not preclude them from influence from external or ecological factors
+(Arkush and Stanish, 2005; McCool et al., 2021).
+
+116
+
+Overall, it seems likely that the initial shock of the drought
+characteristic of the MCA stranded Wari and Tiwanaku above
+environmental carrying capacities, undermining the complex networks of social and political connections holding together the first
+Andean states (Williams, 2002; Flores et al., 2011; Tung, 2012;
+Arnold et al., 2021). The scarcity of water within highland contexts during this time also may have threatened the ritual practices
+employed by Wari and Tiwanaku elites to reify and naturalize the
+sociopolitical organization of the Middle Horizon (Glowacki and
+Malpass, 2003; Tung, 2014a; Janusek, 2019). The causes of sociopolitical collapse are rarely, if ever, monolithic and are always
+driven by some interaction between environmental and sociocultural factors (Tainter, 1990, 2006). The agricultural consequences of the MCA may have dissolved the sociopolitical ties
+and cultural norms tying together Wari and Tiwanaku, potentially
+instigating confusion and violence in the immediate aftermath of
+collapse in the highland regions where Wari and Tiwanaku held
+the greatest influence. It stands to reason that the periphery of
+these polities in middle-elevation and coastal environments felt
+the shock of collapse less intensely, evinced by the flourishing
+of coastal polities such as the Chiribaya along the south coast during this time frame (Buikstra and Lozada, 2002; Zaro et al., 2010).
+CONCLUSION
+The long history of Andean archaeology and bioarchaeology allows
+for highly detailed investigations into the relationship between climate change and violence over time. While human behavior is not
+fully determined by environmental conditions, these conditions certainly influence the suite of cultural milieu that are adopted by a given
+community to manage life in changing and competitive environments (Faulseit, 2015). Our results support the hypothesis that
+drought predictably elevates interpersonal violence rates under certain ecological and sociological conditions, but there is considerable
+response variation around the mean. This supports previous research
+demonstrating a relationship between climatological factors and
+human behavior in the Andes (McCool et al., 2022a, b; Wilson
+et al., 2022), California (Allen et al., 2016), Mesa Verde (Schwindt
+et al., 2016), and Amazonia (Neves, 2009; Bush et al., 2021).
+Violence is a pervasive and immensely complicated component
+of all human societies (Galtung, 1969; Tung, 2012; Schwitalla et al.,
+2014; McCool et al., 2022c). Teasing apart the causal factors of
+interpersonal violence in both modern and archaeological contexts
+poses numerous challenges. Despite the daunting challenge, understanding the extent to which climate and environmental changes
+can drive human behavior, especially in regard to interpersonal violence, is important as modern anthropogenic climate change continues to intensify (Allen et al., 2019; Kohler and Rockman, 2020).
+This study demonstrates that climate change exerts predictable
+effects on interpersonal violence rates. The analysis also shows
+that specific violence rates are nonetheless not inherent outcomes
+of climate change but are in large part culturally contingent, and
+thus manageable or altogether avoidable.
+Supplementary material. The supplementary material for this article can
+be found at https://doi.org/10.1017/qua.2023.23
+Acknowledgments. We thank the Forager Complexity Lab members and the
+Davis Archaeology Working Group for their feedback. We also thank Mark
+Grote for assistance with statistical analysis. Any faults or errors are the
+authors’ sole responsibility.
+Competing Interests. The authors declare no competing interests.
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+T.J. Snyder and R. Haas
+
+REFERENCES
+Agarwal, S.C., Glencross, B.A., 2011. Building a Social Bioarchaeology. In:
+Agarwal, S.C., Glencross, B.A. (Eds.), Social Bioarchaeology. Wiley Online
+Library, pp. 1–11.
+Alarcón, R.P., 2004.The Tinku: a model of the philosophy of conflict. In:
+Tauli-Corpuz, V., Cariño, J. (Eds.), Reclaiming Balance. Indigenous
+Peoples, Conflict Resolution & Sustainable Development: Tebtebba
+Foundation, Baguio City, Philippines, pp. 403–417.
+Allen, C.J., 2012. The Hold Life Has: Coca and Cultural Identity in an Andean
+Community, 2nd. Edition. Smithsonian Books, Washington, D.C.
+Allen, M.R., de Coninck, H., Dube, O.P., Hoegh-Guldberg, O., Jacob, D., Jiang,
+K., Revi, A., et al., 2019. Technical Summary. In: IPCC (Masson-Delmotte, V.,
+Zhai, P., Pörtner, H.-O., Roberts, D., Skea, J., Shukla, P.R., Pirani, A., et al.
+[Eds.]), Global Warming of 1.5°C. An IPCC Special Report on the Impacts of
+Global Warming of 1.5°C above Pre-Industrial Levels and Related Global
+Greenhouse Gas Emission Pathways, in the Context of Strengthening the
+Global Response to the Threat of Climate Change, Sustainable Development,
+and Efforts to Eradicate Poverty. IPCC (Intergovernmental Panel on Climate
+Change), Interlaken, Switzerland, pp. 27–46. https://www.ipcc.ch/site/assets/
+uploads/sites/2/2018/12/SR15_TS_High_Res.pdf
+Allen, M.W., Bettinger, R.L., Codding, B.F., Jones, T.L., Schwitalla, A.W.,
+2016. Resource scarcity drives lethal aggression among prehistoric huntergatherers in central California. Proceedings of the National Academy of
+Sciences 113, 12120–12125.
+Anderson, C.A., DeLisi, M., 2011. Implications of global climate change for
+violence in developed and developing countries. In: Forgas, J., Kruglanski,
+A., Williams, K. (Eds.), The Psychology of Social Conflict and Aggression.
+New York, Psychology Press, pp. 249–265.
+Andrushko, V.A., Buzon, M.R., Simonetti, A., Creaser, R.A., 2009.
+Strontium isotope evidence for prehistoric migration at Chokepukio,
+Valley of Cuzco, Peru. Latin American Antiquity 20, 57–75.
+Andrushko, V.A., Torres, E.C., 2011. Skeletal evidence for Inca warfare from the
+Cuzco region of Peru. American Journal of Physical Anthropology 146, 361–372.
+Arkush, E., Stanish, C., 2005. Interpreting conflict in the ancient Andes:
+implications for the archaeology of warfare. Current Anthropology 46, 3–28.
+Arkush, E., Tung, T.A., 2013. Patterns of war in the Andes from the Archaic
+to the Late Horizon: insights from settlement patterns and cranial trauma.
+Journal of Archaeological Research 21, 307–369.
+Armelagos, G.J., 2003. Chapter 3. Bioarchaeology as anthropology.
+Archeological Papers of the American Anthropological Association 13, 27–
+40. https://doi.org/10.1525/ap3a.2003.13.1.27.
+Arnold, T.E., Hillman, A.L., Abbott, M.B., Werne, J.P., McGrath, S.J.,
+Arkush, E.N., 2021. Drought and the collapse of the Tiwanaku
+Civilization: new evidence from Lake Orurillo, Peru. Quaternary Science
+Reviews 251, 106693. https://doi.org/10.1016/j.quascirev.2020.106693.
+Baitzel, S.I., Rivera Infante, A.F., 2019. Presencia humana, patrones de asentamientos prehispánicos y complementariedad ecológica en las Lomas del
+Valle de Sama, Tacna, Perú. Chungará (Arica) 51, 381–402. http://dx.doi.
+org/10.4067/S0717-73562019005001201.
+Bates, D., Mächler, M., Bolker, B., Walker, S., 2014. Fitting linear
+mixed-effects models using Lme4. arXiv. http://arxiv.org/abs/1406.5823.
+https://doi.org/10.48550/arXiv.1406.5823.
+Becker, S.K., Alconini, S., 2018. Violence, power, and head extraction in the
+Kallawaya region, Bolivia. In: Tiesler, V., Lozada, M.C. (Eds.), Social Skins of
+the Head: Body Beliefs and Ritual in Ancient Mesoamerica and the Andes.
+University of New Mexico Press, Albuquerque, New Mexico, pp. 235–252.
+Beresford-Jones, D., Pullen, A.G., Whaley, O.Q., Moat, J., Chauca, G.,
+Cadwallader, L., Arce, S., et al., 2015. Re-evaluating the resource potential
+of Lomas Fog Oasis environments for Preceramic Hunter-Gatherers under
+past ENSO modes on the south coast of Peru. Quaternary Science Reviews
+129, 196–215.
+Bey, B.C., Andrushko, V.A., Bélisle, V., 2021. Health, diet, and violence during Wari expansion: bioarchaeology at Ak’awillay, Cusco, Peru. Ñawpa
+Pacha 41, 1–18.
+Binford, M.W., Kolata, A.L., Brenner, M., Janusek, J.W., Seddon, M.T.,
+Abbott, M., Curtis, J.H., 1997. Climate variation and the rise and fall of
+an Andean civilization. Quaternary Research 47, 235–248.
+
+Climate change intensified Andean violence, 1.5–0.5 ka
+Bird, B.W., Abbott, M.B., Vuille, M., Rodbell, D.T., Stansell, N.D.,
+Rosenmeier, M.F., 2011. A 2,300-year-long annually resolved record of
+the South American summer monsoon from the Peruvian Andes.
+Proceedings of the National Academy of Sciences 108, 8583–8588.
+Blom, D.E., Bandy, M.S., 1999. Human remains and mortuary analysis. In:
+Hastorf, C.A. (ed.), Early Settlement at Chiripa, Bolivia. Research of the
+Taraco Archaeological Project, Contributions 57, 117–122, 133–136.
+Blom, D.E., Couture, N.C., 2018. From Wawa to “Trophy Head”: meaning,
+representation, and bioarchaeology of human heads from ancient
+Tiwanaku In: Tiesler, V., Lozada, M.C. (Eds.), Social Skins of the Head:
+Body Beliefs and Ritual in Ancient Mesoamerica and the Andes.
+University of New Mexico Press, Albuquerque, New Mexico, pp. 205–221.
+Blom, D.E., Hallgrimsson, B., Keng, L., Lozada C., M.C., Buikstra, J.E.,
+1998. Tiwanaku ‘colonization’: bioarchaeological implications for migration
+in the Moquegua Valley, Peru. World Archaeology 30, 238–261.
+Buikstra, J.E., Lozada, M.C., 2002. El Señorío de Chiribaya En La Costa Sur
+Del Perú, vol.15. Instituto de Estudios Peruanos, Lima, Perú.
+Burke, A., Peros, M.C., Wren, C.D., Pausata, F.S.R., Riel-Salvatore, J.,
+Moine, O., de Vernal, A., Kageyama, M., Boisard, S., 2021. The archaeology of climate change: the case for cultural diversity. Proceedings of the
+National Academy of Sciences 118, e2108537118. https://doi.org/10.1073/
+pnas.2108537118.
+Bush, M.B., Nascimento, M.N., Åkesson, C.M., Cárdenes-Sandí, G.M.,
+Maezumi, S.Y., Behling, H., Correa-Metrio, A., et al., 2021. Widespread
+reforestation before European influence on Amazonia. Science 372, 484–487.
+Cagigao, E.T., 2009. Talking bones: bioarchaeological analysis of individuals
+from Palpa. In: Reindel, M., Wagner, G.A. (Eds.), New Technologies for
+Archaeology: Multidisciplinary Investigations in Palpa and Nasca, Peru.
+Natural Science in Archaeology. Springer, Berlin, Heidelberg, pp. 141–158.
+https://doi.org/10.1007/978-3-540-87438-6_9.
+Caruso, R., Petrarca, I., Ricciuti, R., 2016. Climate change, rice crops, and
+violence: evidence from Indonesia. Journal of Peace Research 53, 66–83.
+Chala-Aldana, D., Bocherens, H., Miller, C., Moore, K., Hodgins, G.,
+Rademaker, K., 2018. Investigating mobility and highland occupation strategies during the Early Holocene at the Cuncaicha rock shelter through
+strontium and oxygen isotopes. Journal of Archaeological Science: Reports
+19, 811–827.
+Contreras, D.A., 2022. Stages, periods, and radiocarbon: 14C dating in the
+archaeology of the Central Andes. Ñawpa Pacha 42, 205–233.
+Covey, R.A., 2008. Multiregional perspectives on the archaeology of the Andes
+during the late intermediate period (c. A.D. 1000–1400). Journal of
+Archaeological Research 16, 287–338.
+Cutright, R.E., 2015. Eating empire in the Jequetepeque: a local view of Chimú
+expansion on the north coast of Peru. Latin American Antiquity 26, 64–86.
+De la Cadena, M., 2010. Indigenous cosmopolitics in the Andes: conceptual
+reflections beyond “politics.” Cultural Anthropology 25, 334–370.
+de la Vega, E., Frye, K.L., Tung, T., 2005. The cave burial from
+Molino-Chilacachi. In: Stanish, C., Cohen, A.B., Aldenderfer, M.S. (Eds.),
+Advances in Titicaca Basin Archaeology-1. Cotsen Institute of
+Archaeology, University of California, Los Angeles, California, pp. 185–195.
+Dillehay, T.D., Kolata, A.L., 2004. Long-term human response to uncertain
+environmental conditions in the Andes. Proceedings of the National
+Academy of Sciences 101, 4325–4330.
+Douglass, K., Cooper, J., 2020. Archaeology, environmental justice, and climate change on islands of the Caribbean and southwestern Indian
+Ocean. Proceedings of the National Academy of Sciences 117, 8254–8262.
+Ember, C.R., Skoggard, I., Ringen, E.J., Farrer, M., 2018. Our better nature:
+does resource stress predict beyond-household sharing? Evolution and
+Human Behavior 39, 380–391.
+Erickson, C.L., 1999. Neo-environmental determinism and agrarian ‘collapse’
+in Andean prehistory. Antiquity 73, 634–642.
+Farmer, P., 2004. An anthropology of structural violence. Current
+Anthropology 45, 305–325.
+Faulbaum, V., 2011. Ofrenda ritual de estatuillas de Spondylus en la ceremonia
+Inca de La Qhapaq Qocha. Inka Llacta 1, 183–211.
+Faulseit, R.K. (Ed.), 2015. Beyond Collapse: Archaeological Perspectives on
+Resilience, Revitalization, and Transformation in Complex Societies.
+Southern Illinois University Press, Carbondale, Illinois.
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+117
+Fehren-Schmitz, L., Haak, W., Mächtle, B., Masch, F., Llamas, B., Tomasto
+Cagigao, E., Sossna, V., et al., 2014. Climate change underlies global demographic, genetic, and cultural transitions in Pre-Columbian Southern Peru.
+Proceedings of the National Academy of Sciences 111, 9443–9448.
+Fiedel, S.J., 2022. Initial human colonization of the Americas, redux.
+Radiocarbon 64, 845–897.
+Finucane, B.C., Valdez, J.E., Calderon, I.P., Pomacanchari, C.V., Valdez,
+L.M., O’Connell, T., 2007. The end of empire: new radiocarbon dates
+from the Ayacucho Valley, Peru, and their implications for the collapse
+of the Wari State. Radiocarbon 49, 579–592.
+Flores, J.C., Bologna, M., Urzagasti, D., 2011. A Mathematical model for the
+Andean Tiwanaku Civilization collapse: climate variations. Journal of
+Theoretical Biology 291, 29–32.
+Fouant, M.M.-C., 1984. The Skeletal Biology and Pathology of Pre-Columbian
+Indians from Northern Chile. Ph.D. dissertation. Virginia Commonwealth
+University, Richmond, Virginia.
+Galtung, J., 1969. Violence, peace, and peace research. Journal of Peace
+Research 6, 167–191.
+Glowacki, M., Malpass, M., 2003. Water, huacas, and ancestor worship: traces
+of a sacred Wari landscape. Latin American Antiquity 14, 431–448.
+Holling, C.S., Gunderson, L.H., 2002. Resilience and adaptive cycles. In:
+Gunderson, L.H., Holling, C.S. (Eds.), Panarchy: Understanding
+Transformations in Human and Natural Systems. Island Press,
+Washington, D.C., pp. 25–62.
+Isbell, W.H., 2008. Wari and Tiwanaku: international identities in the Central
+Andean Middle Horizon. In: Silverman, H., Isbell, W.H. (Eds.), The
+Handbook of South American Archaeology. Springer, New York, pp. 731–
+759. https://doi.org/10.1007/978-0-387-74907-5_37.
+Isbell, W.H., Schreiber, K.J., 1978. Was Huari a state? American Antiquity 43,
+372–389.
+Janusek, J.W., 2004. Identity and Power in the Ancient Andes: Tiwanaku Cities
+through Time. Routledge, New York. https://www.taylorfrancis.com/books/
+9781135940898.
+Janusek, J.W., 2008. Ancient Tiwanaku. Cambridge University Press,
+Cambridge, UK, New York, 368 pp.
+Janusek, J.W., 2019. Assembling Tiwanaku: water and stone, humans and
+monoliths. In: Alt, S.M., Pauketat, T.R. (Eds.), New Materialisms Ancient
+Urbanisms. Routledge, London, pp. 94–129.
+Juengst, S.L., 2020. A diachronic view of violent relations and environmental
+change in the Titicaca Basin, Bolivia. In: Robbins Schug, G. (Ed.), The
+Routledge Handbook of the Bioarchaeology of Climate and Environmental
+Change. Routledge, London, pp. 345–363.
+Juengst, S.L., Chávez, S.J., Hutchinson, D.L., Mohr Chávez, K.L., 2017.
+Trauma in the Titicaca Basin, Bolivia (AD 1000–1450). International
+Journal of Osteoarchaeology 27, 67–75.
+Juengst, S.L., Skidmore, M., 2016. Health at the edge of the Wari Empire: an analysis
+of skeletal remains from Hatun Cotuyoc, Huaro, Peru. Andean Past 12, 101–131.
+Kellner, C.M., 2002. Coping with Stress: Bioarchaeological Analyses of Nasca
+Health During the Early Intermediate Period and Early Middle Horizon.
+Ph.D. Dissertation, Department of Anthropology, University of California,
+Santa Barbara, CA.
+Kelly, R.L., 1983. Hunter-Gatherer mobility strategies. Journal of
+Anthropological Research 39, 277–306.
+Kelly, R.L., 1992. Mobility/Sedentism: concepts, archaeological measures, and
+effects. Annual Review of Anthropology 21, 43–66.
+Klaus, H.D., Tam, M.E., 2009. Contact in the Andes: bioarchaeology of systemic stress in colonial Mórrope, Peru. American Journal of Physical
+Anthropology 138, 356–368.
+Kohler, T.A., Rockman, M., 2020. The IPCC: a primer for archaeologists.
+American Antiquity 85, 627–651.
+Kolata, A.L., Binford, M.W., Brenner, M., Janusek, J.W., Ortloff, C., 2000.
+Environmental thresholds and the empirical reality of state collapse: a
+response to Erickson (1999). Antiquity 74, 424–426.
+Krug, E.G., Mercy, J.A., Dahlberg, L.L., Zwi, A.B., 2002. The world report on
+violence and health. The Lancet 360, 1083–1088.
+Kunzetsova, A., Brockhoff, P.B., Christensen, R.H.B., 2017. ImerTest
+Package: tests in linear mixed effect models. Journal of Statistical Software
+82, 1–26. https://doi.org/10.18637/jss.v082.i13.
+
+118
+Kurin, D.S., 2012. The Bioarchaeology of Collapse: Ethnogenesis and
+Ethnocide in Post-Imperial Andahuaylas, Peru (AD 900–1250). Ph.D. dissertation, Vanderbilt University, Nashville, Tennessee.
+Kurin, D.S., Lofaro, E.M., Gómez Choque, D.E., Krigbaum, J., 2016. A bioarchaeological and biogeochemical study of warfare and mobility in
+Andahuaylas, Peru (ca. AD 1160–1260). International Journal of
+Osteoarchaeology 26, 93–103.
+Larsen, C.S., Walker, P.L., 2010. Bioarchaeology: Health, Lifestyle, and Society
+in Recent Human Evolution. In: Larsen C.S. (Ed.), A Companion to
+Biological Anthropology. Wiley, Chichester, UK, pp. 379–394.
+Lessa, A., de Souza, S.M.F.M., 2006. Broken noses for the gods: ritual battles
+in the Atacama Desert during the Tiwanaku Period. Memórias Do Instituto
+Oswaldo Cruz 101 (supplement 2), 133–138.
+Levy, B.S., Sidel, V.W., Patz, J.A., 2017. Climate change and collective violence. Annual Review of Public Health 38, 241–257.
+Lindo, J., DeGiorgio, M., 2021. Understanding the adaptive evolutionary histories of South American ancient and present-day populations via genomics. Genes 12, 360. https://doi.org/10.3390/genes12030360.
+Lindo, J., Haas, R., Hofman, C., Apata, M., Moraga, M., Verdugo, R.A.,
+Watson, J.T., et al., 2018. The genetic prehistory of the Andean
+Highlands 7000 years BP though European contact. Science Advances 4,
+eaau4921. https://doi.org/10.1126/sciadv.aau4921.
+Lowman, S.A., Sharratt, N., Turner, B.L., 2019. Bioarchaeology of social transition: a diachronic study of pathological conditions at Tumilaca La
+Chimba, Peru. International Journal of Osteoarchaeology 29, 62–72.
+Lozada, M.C., Buikstra, J.E., Reycraft, R.M., 2005. Pescadores and labradores
+among the Señorío of Chiribaya in Southern Peru. In: Reycraft, R.M. (Ed.),
+Us and Them: Archaeology and Ethnicity in the Andes. Cotsen Institute of
+Archaeology, Monograph 53, University of California, Los Angeles,
+California, pp. 206–225.
+Lüning, S., Gałka, M., Bamonte, F.P., García Rodríguez, F., Vahrenholt, F.,
+2019. The Medieval Climate Anomaly in South America. Quaternary
+International 508, 70–87.
+Mächtle, B., Eitel, B., 2013. Fragile landscapes, fragile civilizations—how climate determined societies in the Pre-Columbian South Peruvian Andes.
+CATENA 103, 62–73.
+Malpass, M.A., 2016. Ancient People of the Andes. Cornell University Press,
+Ithaca, New York.
+Mares, D.M., Moffett, K.W., 2016. Climate change and interpersonal violence: a “global” estimate and regional inequities. Climatic Change 135,
+297–310.
+Marsh, E.J., Contreras, D., Bruno, M.C., Vranich, A., Roddick, A.P., 2021.
+Comment on Arnold et al. “Drought and the collapse of the Tiwanaku
+Civilization: new evidence from Lake Orurillo, Peru” [Quat. Sci. Rev. 251
+(2021): 106693]. Quaternary Science Reviews 269, 107004. https://doi.org/
+10.1016/j.quascirev.2021.107004.
+Martin, D.L., 2021. Violence and masculinity in small-scale societies. Current
+Anthropology 62(S23), S169–S181.
+Martin, D.L., Harrod, R.P., 2020. The climate change–witch execution connection: living with environmental uncertainties on the Colorado Plateau
+(AD 800–1350). In: Robbins Schug, G. (Ed.), The Routledge Handbook of
+the Bioarchaeology of Climate and Environmental Change. Routledge,
+London, pp. 301–315.
+McCool, W.C., 2020. The Human Ecology of Conflict: A Case Study from the
+Prehispanic Nasca Highlands of Peru. Ph.D. dissertation, University of
+California, Santa Barbara.
+McCool, W.C., Codding, B.F., Vernon, K.B., Wilson, K.M., Yaworsky, P.M.,
+Marwan, N., Kennett, D.J., 2022b. Climate change-induced population
+pressure drives high rates of lethal violence in the Prehispanic Central
+Andes. Proceedings of the National Academy of Sciences 119,
+e2117556119. https://doi.org/10.1073/pnas.2117556119.
+McCool, W.C., Tung, T.A., Coltrain, J.B., Accinelli Obando, A.J., Douglas
+J. Kennett, D.sJ., 2021. The character of conflict: a bioarchaeological study
+of violence in the Nasca Highlands of Peru during the late intermediate period
+(950–1450 C.E.). American Journal of Physical Anthropology 174, 614–630.
+McCool, W.C., Vernon, K.B., Yaworsky, P.M., Codding, B.F., 2022c.
+Subsistence strategy mediates ecological drivers of human violence. PLoS
+ONE 17, e0268257. https://doi.org/10.1371/journal.pone.0268257.
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+T.J. Snyder and R. Haas
+McCool, W.C., Wilson, K.M., Vernon, K.B., 2022a. Ecological constraints on
+violence avoidance tactics in the Prehispanic Central Andes. Environmental
+Archaeology. https://doi.org/10.1080/14614103.2022.2137652.
+Moraes, C.de P., Neves, E.G., 2012. O ano 1000: Adesamento populacional,
+interação e conflito Amazônia Central. Amazônica—Revista de
+Antropologia 4, 122–148.
+Moseley, M.E., 1999. Convergent catastrophe: past patterns and future implications of collateral natural disaster in the Andes. In: Oliver-Smith, A.,
+Hoffman, S. (Eds.), The Angry Earth, Disaster in Anthropological
+Perspective. Routledge, New York, New York. https://doi.org/10.4324/
+9781315298917-8.
+Murra, J.V., 1972. El “control vertical” de un máximo de pisos ecológicos en la
+economía de las sociedades Andinas. In: Ortiz de Zúñiga, I. (Ed.), Visita De
+La Provincia De Léon De Huánuco En 1562, I. Universidad Nacional
+Hermilio Valdizán, Huánuco, Peru.
+Nash, D.J., 2019. Craft production as an empowering strategy in an emerging
+empire. Journal of Anthropological Research 75, 328–360.
+Neves, E.G., 2009. Warfare in precolonial Central Amazonia: when carneiro
+meets Clastres. In: Nielsen, A.E., Walker, W.H. (Eds.), Warfare in
+Cultural Context: Practice, Agency, and the Archaeology of Violence.
+University of Arizona Press, Tucson, Arizona, pp. 139–164.
+Nystrom, K.C., 2014. The bioarchaeology of structural violence and dissection
+in the 19th-century United States. American Anthropologist 116, 765–779.
+Nystrom, K.C., Sirianni, J., Higgins, R., Perrelli, D., Liber Raines, J.L., 2017.
+Structural inequality and postmortem examination at the Erie County
+Poorhouse. In: Nystrom, K.C. (Ed.), The Bioarchaeology of Dissection and
+Autopsy in the United States. Springer International Publishing, Cham,
+Switzerland, pp. 279–300.
+Ortloff, C.R., Kolata, A.L., 1993. Climate and collapse: agro-ecological perspectives on the decline of the Tiwanaku State. Journal of Archaeological
+Science 20, 195–221.
+Pestle, W.J., Torres-Rouff, C., Gallardo, F., Ballester, B., Clarot, A., 2015.
+Mobility and exchange among marine Hunter-Gatherer and
+Agropastoralist communities in the formative period Atacama Desert.
+Current Anthropology 56, 121–133.
+Prieto, G., Verano, J.W., Goepfert, N., Kennett, D., Quilter, J., LeBlanc, S.,
+Fehren-Schmitz, L., et al., 2019. A mass sacrifice of children and camelids
+at the Huanchaquito-Las Llamas site, Moche Valley, Peru. PLoS ONE 14,
+e0211691. https://doi.org/10.1371/journal.pone.0211691.
+R Core Team, 2019. R: A Language and Environment for Statistical Computing.
+R Foundation for Statistical Computing. https://www.R-project.org.
+Redman, C.L., 2005. Resilience theory in archaeology. American
+Anthropologist 107, 70–77.
+Reitz, E.J., Andrus, C.F.T., Sandweiss, D.H., 2008. Ancient fisheries and
+marine ecology of coastal Peru. In: Rick, T.C., Erlandson, J.M. (Eds.),
+Human Impacts on Ancient Marine Ecosystems: A Global Perspective.
+University of California Press, Berkeley, California, pp. 125–146.
+Riris, P., 2019. Sparse radiocarbon data confound culture-climate links in Late
+Pre-Columbian Amazonia. Quaternary 2, 33. https://doi.org/10.3390/
+quat2040033.
+Robbins Schug, G., 2020. A bioarchaeology of climate and environmental
+change. In: Robbins Schug, G. (Ed.), The Routledge Handbook of the
+Bioarchaeology of Climate and Environmental Change. Routledge,
+London, pp. 1–17.
+Robbins Schug, G., Parnell, E.K., Harrod, R.P., 2019. Changing the climate: bioarchaeology responds to deterministic thinking about human-environmental
+interactions in the past. In: Buikstra, J.E. (Ed.), Bioarchaeologists Speak Out:
+Deep Time Perspectives on Contemporary Issues. Bioarchaeology and
+Social Theory. Springer International Publishing, Cham, Switzerland, pp.
+133–159. https://doi.org/10.1007/978-3-319-93012-1_6.
+Rockman, M., Hritz, C., 2020. Expanding use of archaeology in climate
+change response by changing its social environment. Proceedings of the
+National Academy of Sciences 117, 8295–8302.
+Rowe, J.H., 1962. Stages and periods in archaeological interpretation.
+Southwestern Journal of Anthropology 18, 40–54.
+Scaffidi, B.K., Tung, T.A., 2020. Endemic violence in a Pre-Hispanic Andean
+community: a bioarchaeological study of cranial trauma from the Majes
+Valley, Peru. American Journal of Physical Anthropology 172, 246–269.
+
+Climate change intensified Andean violence, 1.5–0.5 ka
+Schreiber, K., 2004. Sacred landscapes and imperial ideologies: the Wari
+Empire in Sondondo, Peru. Archeological Papers of the American
+Anthropological Association 14, 131–150.
+Schwindt, D.M., Bocinsky, R.K., Ortman, S.G., Glowacki, D.M., Varien,
+M.D., Kohler, T.A., 2016. The social consequences of climate change in
+the Central Mesa Verde region. American Antiquity 81, 74–96.
+Schwitalla, A.W., Jones, T.L., Pilloud, M.A., Codding, B.F., Wiberg, R.S.,
+2014. Violence among foragers: the bioarchaeological record from Central
+California. Journal of Anthropological Archaeology 33, 66–83.
+Sillar, B., 2009. The social agency of things? Animism and materiality in the
+Andes. Cambridge Archaeological Journal 19, 367–377.
+Silverman, H., Isbell, W., 2008. The Handbook of South American
+Archaeology. Springer Science+Business Media, New York.
+Skarbø, K., VanderMolen, K., 2016. Maize migration: key crop expands to
+higher altitudes under climate change in the Andes. Climate and
+Development 8, 245–255.
+Skoggard, I., Ember, C.R., Pitek, E., Jackson, J.C., Carolus, C., 2020.
+Resource stress predicts changes in religious belief and increases in sharing
+behavior. Human Nature 31, 249–271.
+Sofaer, J.R., 2006. The Body as Material Culture: A Theoretical
+Osteoarchaeology. Cambridge University Press, Cambridge, UK.
+Sutter, R.C., Sharratt, N., 2010. Continuity and transformation during the
+terminal Middle Horizon (AD 950–1150): a bioarchaeological assessment
+of Tumilaca origins within the Middle Moquegua Valley, Peru. Latin
+American Antiquity 21, 67–86.
+Tainter, J.A., 1990. The Collapse of Complex Societies. Cambridge University
+Press, Cambridge, UK.
+Tainter, J.A., 2006. Archaeology of overshoot and collapse. Annual Review of
+Anthropology 35, 59–74.
+Thompson, L.G., Mosley-Thompson, E., Bolzan, J.F., Koci, B.R., 1985. A
+1500-year record of tropical precipitation in ice cores from the Quelccaya
+Ice Cap, Peru. Science 229, 971–973.
+Tomczak, P.D., 2003. Prehistoric diet and socioeconomic relationships within
+the Osmore Valley of southern Peru. Journal of Anthropological Archaeology
+22, 262–278.
+Torres-Rouff, C., 2020. Environmental, behavioral, and bodily change violence in the late intermediate period (AD 1000–1450), North Chile. In:
+Robbins Schug, G. (Ed.), The Routledge Handbook of the Bioarchaeology
+of Climate and Environmental Change. Routledge, London, pp. 332–345.
+Torres-Rouff, C., Costa-Junqueira, M.A., Llagostera, A., 2005. Violence in
+times of change: the late intermediate period in San Pedro de Atacama,
+Chungara: Revista de Antropología Chilena 37, 75–83.
+Torres-Rouff, C., Hubbe, M., Pestle, W.J., 2018. Wearing the marks of violence: unusual trauma patterning at Coyo Oriental, Northern Chile.
+American Journal of Physical Anthropology 167, 32–45.
+Torres-Rouff, C., Knudson, K.J., Pestle, W.J., Stovel, E.M., 2015. Tiwanaku
+influence and social inequality: a bioarchaeological, biogeochemical, and
+contextual analysis of the Larache cemetery, San Pedro de Atacama,
+Northern Chile. American Journal of Physical Anthropology 158, 592–606.
+Tung, T.A., 2007. Trauma and violence in the Wari Empire of the Peruvian
+Andes: warfare, raids, and ritual fights. American Journal of Physical
+Anthropology 133. https://doi.org/10.1002/ajpa.20565.
+Tung, T.A., 2008a. Dismembering bodies for display: a bioarchaeological
+study of trophy heads from the Wari site of Conchopata, Peru. American
+Journal of Physical Anthropology 136, 294–308.
+
+https://doi.org/10.1017/qua.2023.23 Published online by Cambridge University Press
+
+119
+Tung, T.A., 2008c. Violence after imperial collapse: a study of cranial trauma
+among late intermediate period burials from the former Huari capital,
+Ayacucho, Peru. Ñawpa Pacha 29, 101–117.
+Tung, T.A., 2012. Violence, Ritual, and the Wari Empire: A Social
+Bioarchaeology of Imperialism in the Ancient Andes. University Press of
+Florida, Gainesville, Florida.
+Tung, T.A., 2014b. Agency, ‘til death do us part? Inquiring about the agency of
+dead bodies from the ancient Andes. Cambridge Archaeological Journal 24,
+437–452.
+Tung, T.A., 2021. Making and marking maleness and valorizing violence: a
+bioarchaeological analysis of embodiment in the Andean past. Current
+Anthropology 62, S125–S144.
+Tung, T.A., 2008b. Life on the move: bioarchaeological contributions to the
+study of migration and diaspora communities in the Andes. In:
+Silverman, H., Isbell, W.H. (Eds.), The Handbook of South American
+Archaeology. Springer, New York, NY, pp. 671–680.
+Tung, T.A., 2014a. Making warriors, making war: violence and militarism in
+the Wari Empire. In: Scherer, A.K., Verano, J.W. (Eds.), Embattled Bodies,
+Embattled Places: War in Pre-Columbian Mesoamerica and the Andes.
+Dumbarton Oaks, Washington, D.C., pp. 229–258.
+Tung, T.A., Knudson, K.J., 2008, Social identities and geographical origins
+of Wari trophy heads from Conchopata, Peru. Current Anthropology 49,
+915–925.
+U.S. Geological Survey, 2010, Global multi-resolution terrain elevation data.
+https://topotools.cr.usgs.gov/gmted_viewer/viewer.htm. [accessed March 1,
+2021]
+van der Leeuw, S., Redman, C.L., 2002. Placing archaeology at the center of
+socio-natural studies. American Antiquity 67, 597–605.
+Verano, J.W., 2008, Communality and Diversity in Moche Human Sacrifice.
+In: Bourget, S., Jones, K.L. (Eds.), The Art and Archaeology of the Moche:
+An Ancient Andean Society of the Peruvian North Coast. University of
+Texas Press, Austin, Texas, pp. 195–214.
+Walker, P.L., 2001. A bioarchaeological perspective on the history of violence.
+Annual Review of Anthropology 30, 573–596.
+Whalen, V.H., 2014. Re-Becoming Nasca: A Household-Based Analysis of
+the Transformation of Community and Tradition at a Late Nasca
+Village, Peru. Ph.D. dissertation, Purdue University, West Lafayette,
+Indiana.
+Williams, P.R., 2002. Rethinking disaster-induced collapse in the demise of
+the Andean highland states: Wari and Tiwanaku. World Archaeology 33,
+361–374.
+Williams, P.R., Nash, D.J., 2021. Consuming Kero: molle beer and Wari
+social identity in Andean Peru. Journal of Anthropological Archaeology
+63, 101327. https://doi.org/10.1016/j.jaa.2021.101327.
+Wilson, K.M., McCool, W.C., Brewer, S.C., Zamora-Wilson, N., Schryver,
+P.J., Lamson, R.L.F., Huggard, A.M., Brenner Coltrain, J., Contreras,
+D.A., Codding, B.F., 2022. Climate and demography drive 7000 years of
+dietary change in the Central Andes. Scientific Reports 12, 2026. https://
+doi.org/10.1038/s41598-022-05774-y.
+Zaro, G., and Alvarez, A.U., 2005. Late Chiribaya agriculture and risk management along the arid Andean coast of southern Perú, A.D. 1200–1400.
+Geoarchaeology 20, 717–737.
+Zaro, G., Nystrom, K.C., Bar, A., Alvarez, A.U., Miranda, A., 2010. Tierras
+olvidadas: Chiribaya landscape engineering and marginality in southern
+Peru. Latin American Antiquity 21, 355–374.
+
+

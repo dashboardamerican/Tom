@@ -1,0 +1,845 @@
+###################################################################
+######## Snyder & Arkush | Sociopolitical Conflict & Sex ##########
+#################### Modelling Script #############################
+###################################################################
+
+
+## 5/14/24
+## Thomas Snyder
+
+
+################### Table of Contents ######################
+
+## Section 1 - Data Read-in and Formatting ##
+## Section 2 - Modelling ##
+## Section 3 - Graphical Representation - Log Odds ##
+## Section 4 - Graphical Representation - Probabilities ##
+
+###########################################################
+
+
+
+#### Section 1 - Data Read-in and Formatting ####
+
+## Installing required libraries and setting seed for reproducibility
+library(ggplot2)
+library(brms)
+library(cmdstanr)
+library(bayesplot)
+library(dplyr)
+library(tidyr)
+library(RColorBrewer)
+library(reshape2)
+library(ggridges)
+library(viridis)
+library(ggpubr)
+library(reshape2)
+library(tidyverse)
+set.seed(42) # Sets seed for reproducibility
+
+
+#### Importing and checking transformed trauma ####
+trauma.longform <-
+  read.csv('/Users/thomassnyder/Desktop/trauma_longform_for_modeling.csv') # Imports transformed trauma data
+head(trauma.longform) # Checks successful import
+unique(trauma.longform$Complexity)
+trauma.longform$Injury <-
+  factor(trauma.longform$Injury, levels = c("none", "ante", "peri")) # Set injury level as a factor with three levels
+plot(trauma.longform$Injury) # Checks successful factoring
+trauma.longform$Complexity <-
+  factor(trauma.longform$Complexity, levels = c(1, 2, 3)) # Sets sociopolitical organization as a factor with three levels. Note that at this point, individuals from assemblages without a clear sociopolitical organization type have been dropped from the analysis
+plot(trauma.longform$Injury ~ trauma.longform$Complexity) # Plots trauma as a function of sociopolitical organization - basic plot to insure that the data was successfully imported
+
+
+
+#### Section 2 - Modelling ####
+
+## Establishing Bayesian priors ##
+m1.priors <-
+  get_prior(
+    Injury ~ 1 + (1 |
+                    ID | RecordID) + Sex * Complexity,
+    family = categorical(link = "logit"),
+    data = trauma.longform
+  ) # Returns the default priors built into the our model which models the log of the odds of antemortem or perimortem violence as a function of the interaction between sex and sociopolitical organization when compared to no trauma.
+m1.priors #returns the default priors built into the our model for investigation
+m1.informative.priors <- m1.priors %>%
+  mutate(
+    prior = case_when(
+      class == 'cor' ~ "lkj(2)",
+      class == "Intercept" ~ "normal(0,2)",
+      coef == "Intercept" ~ "normal(0,2)",
+      class == "b" ~ "normal(0,2)",
+      TRUE ~ prior
+    )
+  ) # Changes the default priors from a uniform distribution to N ~ (0,2); this serves as a regularizing weakly informed prior
+m1.informative.priors # Returns our informative priors to check successful implementation of the previous line
+
+## Executing Model ##
+m1 <-
+  brm(
+    Injury ~ 1 + (1 |
+                    ID |
+                    RecordID) + Sex * Complexity,
+    # Note: the term ID is arbitrary and ensures that the random effects will be modeled as correlated https://discourse.mc-stan.org/t/correlated-random-effects-in-categorical-model/7433/2
+    family = categorical(link = "logit"),
+    data = trauma.longform,
+    iter = 1000,
+    warmup = 750,
+    cores = 2,
+    threads = threading(2),
+    backend = "cmdstanr",
+    prior = m1.informative.priors
+  ) # Excecutes our model, assigns it to 'm1'. Models the log of the odds of antemortem or perimortem violence as a function of the interaction between sex and sociopolitical organization when compared to no trauma, with our previously set informative priors
+
+
+
+summary(m1) #returns a summary of our successfully generated model
+
+
+trauma.pred.frame.brms <-
+  data.frame(Complexity = rep(c("1", "2", "3"),
+                              each = 2),
+             #Injury=rep(rep(c("none","ante","peri"),
+             #each=2),
+             #times=4),
+             Sex = rep(c("M", "F"),
+                       times = 3))# Sets up a data frame for mean prediction across categories
+trauma.pred.frame.brms$Complexity <-
+  factor(trauma.pred.frame.brms$Complexity) # Sets the 'Complexity' column of the prediction dataframe as a factor
+
+model.predictions <- predict(m1, newdata = trauma.pred.frame.brms, re_formula=NA) # Predicts model outcomes as probabilities
+model.predictions <- as.data.frame(model.predictions) # Converts model predictions to a dataframe
+rownames(model.predictions) <- c("M1","F1","M2","F2","M3","F3") # Renames Rows
+model.predictions # Returns point-estimates of model predictions
+
+
+
+## Organizing model output ##
+trauma.pred.frame <-
+  data.frame(Complexity = rep(c("1", "2", "3"),
+                              each = 2),
+             #Injury=rep(rep(c("none","ante","peri"),
+             #each=2),
+             #times=4),
+             Sex = rep(c("M", "F"),
+                       times = 3)) # Sets up a data frame for mean prediction across categories
+trauma.pred.frame$Complexity <-
+  factor(trauma.pred.frame$Complexity) # Sets complexity as a factor in keeping with the original data format
+
+
+# Extract average effects from m1
+cases.linpreds <-
+  posterior_linpred(m1, newdata = trauma.pred.frame, re_formula = NA) # Extracts the posterior linear predictors from cases.linpreds
+n.samples <-
+  (summary(m1)$iter - summary(m1)$warmup) * summary(m1)$chains # Counts the total number of actual draws 
+dimnames(cases.linpreds) <- list(
+  sample = 1:n.samples,
+  case = rownames(trauma.pred.frame),
+  injury = colnames(trauma.pred.frame)[c(2:3)]
+) # Names the rows of cases.linpreds
+
+apply(cases.linpreds,
+      MARGIN = c("case", "injury"),
+      FUN = "mean") # The summary of cases.linpreds obtained with apply() can be validated by adding appropriate regression coefficients shown in summary(m1).
+
+## Creating a flat data format to store all of the draws in, rather than the array form of cases.linpreds ##
+males.ante.state <- cases.linpreds[, 5, 1] # Assigns the relevant parts of the greater cases.linpreds array to specific a flat list of named numbers. This is done for all potential categories.
+females.ante.state <- cases.linpreds[, 6, 1] 
+males.peri.state <- cases.linpreds[, 5, 2]
+females.peri.state <- cases.linpreds[, 6, 2]
+males.ante.RCF <- cases.linpreds[, 3, 1]
+females.ante.RCF <- cases.linpreds[, 4, 1]
+males.peri.RCF <- cases.linpreds[, 3, 2]
+females.peri.RCF <- cases.linpreds[, 4, 2]
+males.ante.auto <- cases.linpreds[, 1, 1]
+females.ante.auto <- cases.linpreds[, 2, 1]
+males.peri.auto <- cases.linpreds[, 1, 2]
+females.peri.auto <- cases.linpreds[, 2, 2]
+
+results.dat <-
+  cbind(
+    males.ante.state,
+    females.ante.state,
+    males.peri.state,
+    females.peri.state,
+    males.ante.RCF,
+    females.ante.RCF,
+    males.peri.RCF,
+    females.peri.RCF,
+    males.ante.auto,
+    females.ante.auto,
+    males.peri.auto,
+    females.peri.auto
+  )
+results.dat <- as.data.frame(results.dat) # Creates dataframe, results.dat, to store the various linear predictors. This allows for the creation of a flat data format which is easier both to store and to keep track of intuitively.
+transform_logodds_prob <- function(x) {
+  p = exp(x) / (1 + exp(x))
+  return(p)
+}
+for (i in 1:ncol(results.dat)) {
+  column_data <- results.dat[, i]
+  column_data <- transform_logodds_prob(column_data)
+  med <- mean(column_data, na.rm = TRUE)
+  sd <- sd(column_data, na.rm = TRUE)
+  cat("Column:", colnames(results.dat)[i], "\n")
+  cat("Mean:", med, "\n")
+  cat("Standard Deviation:", sd, "\n\n")
+}
+
+
+
+#### Section 3 - Graphical Representation - Log Odds ####
+
+## Individual Plots ##
+# note - only first individual plot is commented; logic follows for subsequent individually generated plots #
+
+{
+  # Male Antemortem Trauma 
+  males.ante.all <- data.frame(
+    cbind(results.dat$males.ante.auto, 
+          results.dat$males.ante.RCF, 
+          results.dat$males.ante.state
+    )
+  ) # Creates a data frame for the male antemortem trauma odds per sociopolitical organization
+  colnames(males.ante.all) <- c("comp1", "comp2", "comp3") # Generates generic column names
+  males.ante.all.long <- males.ante.all %>%
+    pivot_longer(cols = starts_with("comp"),
+                 names_to = "comp",
+                 values_to = "values") #switches the male.ante.all to a longform format for more intuitive plotting by GGplot.
+  male.antemortem.plot <-
+    ggplot(data = males.ante.all.long, aes(x = values, y = comp, fill = comp)) +
+    geom_density_ridges(alpha = 0.7,
+                        scale = 3,
+                        size = 0.3) +
+    ggtitle("Antemortem") +
+    xlab("") +
+    ylab("") +
+    scale_y_discrete(labels = c("Autonomous Community", "Regional", "State")) +
+    theme(axis.text.y = element_text(size = 12, color = 'black')) +
+    theme(legend.position = "none") +
+    scale_x_continuous(
+      breaks = c(0, -1.79, -3.69, -5.70, -7.6),
+      labels = c("1:1", "1:6", "1:40", "1:300", "1:2000"),
+      limits = c(-8, 0)
+    ) +
+    theme(plot.title = element_text(hjust = 0.5, size = 16)) +
+    theme(axis.text.x = element_text(size = 10, color = 'black')) # P lots male antemortem trauma
+  ma <- male.antemortem.plot # Assigns the plot to 'ma'
+
+  
+  # Females with Antemortem Trauma
+  females.ante.all <- data.frame(
+    cbind(
+      comp.1 <- results.dat$females.ante.auto,
+      comp.2 <- results.dat$females.ante.RCF,
+      comp.3 <- results.dat$females.ante.state
+    )
+  )
+  colnames(females.ante.all) <-
+    c("comp1", "comp2", "comp3")
+  females.ante.all.long <- females.ante.all %>%
+    pivot_longer(cols = starts_with("comp"),
+                 names_to = "comp",
+                 values_to = "values")
+  females.ante.all.long
+  female.antemortem.plot <-
+    ggplot(data = females.ante.all.long, aes(x = values, y = comp, fill = comp)) +
+    geom_density_ridges2(alpha = 0.7,
+                         scale = 3,
+                         size = 0.3) +
+    ggtitle("Antemortem") +
+    xlab("") +
+    ylab("") +
+    theme(legend.position = "none") +
+    theme(plot.title = element_text(hjust = 0.5)) +
+    theme(axis.text.y = element_blank()) +
+    scale_x_continuous(
+      breaks = c(0, -1.79, -3.69, -5.70, -7.6),
+      labels = c("1:1", "1:6", "1:40", "1:300", "1:2000"),
+      limits = c(-8, 0)
+    ) +
+    theme(plot.title = element_text(hjust = 0.5, size = 16)) +
+    theme(axis.text.x = element_text(size = 10, color = 'black')) +
+    theme(axis.ticks.y = element_blank())
+  fa <- female.antemortem.plot # Assigns the plot to 'fa'
+  
+  
+  # Males with Antemortem Trauma
+  males.peri.all <- data.frame(
+    cbind(
+      comp.1 <- results.dat$males.peri.auto,
+      comp.2 <- results.dat$males.peri.RCF,
+      comp.3 <- results.dat$males.peri.state
+    )
+  )
+  colnames(males.peri.all) <- c("comp1", "comp2", "comp3")
+  males.peri.all
+  males.peri.all.long <- males.peri.all %>%
+    pivot_longer(cols = starts_with("comp"),
+                 names_to = "comp",
+                 values_to = "values")
+  males.peri.all.long
+  male.perimortem.plot <-
+    ggplot(data = males.peri.all.long, aes(x = values, y = comp, fill = comp)) +
+    geom_density_ridges2(alpha = 0.7,
+                         scale = 3,
+                         size = 0.3) +
+    ggtitle("Perimortem") +
+    xlab("") +
+    ylab("") +
+    scale_y_discrete(labels = c("Autonomous Community", "Regional", "State")) +
+    theme(legend.position = "none") +
+    theme(axis.text.y = element_text(size = 12, color = 'black')) +
+    theme(legend.position = "none") +
+    scale_x_continuous(
+      breaks = c(0, -1.79, -3.69, -5.70, -7.6),
+      labels = c("1:1", "1:6", "1:40", "1:300", "1:2000"),
+      limits = c(-8, 0)
+    ) +
+    theme(plot.title = element_text(hjust = 0.5, size = 16)) +
+    theme(axis.text.x = element_text(size = 10, color = 'black')) +
+    theme(plot.title = element_text(hjust = 0.5))
+  mp <- male.perimortem.plot # Assigns the plot to 'mp'
+  
+  
+  # Females with Antemortem Trauma
+  females.peri.all <- data.frame(
+    cbind(
+      comp.1 <- results.dat$females.peri.auto,
+      comp.2 <- results.dat$females.peri.RCF,
+      comp.3 <- results.dat$females.peri.state
+    )
+  )
+  colnames(females.peri.all) <-
+    c("comp1", "comp2", "comp3")
+  females.peri.all.long <- females.peri.all %>%
+    pivot_longer(cols = starts_with("comp"),
+                 names_to = "comp",
+                 values_to = "values")
+  females.peri.all.long
+  female.perimortem.plot <-
+    ggplot(data = females.peri.all.long, aes(x = values, y = comp, fill = comp)) +
+    geom_density_ridges(alpha = 0.7,
+                        scale = 3,
+                        size = 0.3) +
+    ggtitle("Perimortem") +
+    xlab("") +
+    ylab("") +
+    theme(legend.position = "none") +
+    scale_x_continuous(
+      breaks = c(0, -1.79, -3.69, -5.70, -7.6),
+      labels = c("1:1", "1:6", "1:40", "1:300", "1:2000"),
+      limits = c(-8, 0)
+    ) +
+    theme(plot.title = element_text(hjust = 0.5, size = 16)) +
+    theme(axis.text.x = element_text(size = 10, color = 'black')) +
+    theme(plot.title = element_text(hjust = 0.5)) +
+    theme(axis.text.y = element_blank()) +
+    theme(axis.ticks.y = element_blank())
+  fp <- female.perimortem.plot # Assigns the plot to 'fp'
+
+} # Creates and stores plots of log of the odds of types of violence by sex and sociopolitical organization 
+
+
+## Combines the antemortem plots into overlapping plots for ease of visual comparison ##
+ma.fa <- ggplot() +
+  geom_density_ridges(
+    data = males.ante.all.long,
+    aes(x = values, y = comp, fill = "Male"),
+    alpha = 0.5,
+    scale = 0.9,
+    size = 0.3
+  ) +
+  geom_density_ridges(
+    data = females.ante.all.long,
+    aes(x = values, y = comp, fill = "Female"),
+    alpha = 0.5,
+    scale = 0.9,
+    size = 0.3
+  ) +
+  ggtitle("Antemortem") +
+  xlab("Odds of Trauma (log scale)") +  # Adjusted x-axis label
+  ylab("") +
+  scale_y_discrete(labels = c("Autonomous Community", "Regional", "State")) +
+  scale_x_continuous(
+    breaks = c(0,-1.79,-3.69,-5.70,-7.6),
+    labels = c("1:1", "1:6", "1:40", "1:300", "1:2000"),
+    limits = c(-8, 0)
+  ) +
+  scale_fill_manual(values = c("Male" = "blue", "Female" = "goldenrod2")) +  # Set fill colors
+  theme_bw() +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5, size = 14)) +
+  theme(axis.text.x = element_text(size = 13, color = 'black')) +
+  theme(axis.text.y = element_text(size = 10, color = 'black')) +
+  theme(legend.position = "none",
+        legend.title = element_text(hjust = 0.5)) +  # Center legend title
+  guides(fill = guide_legend(title = "Sex"))
+
+modified.ma.fa <- ma.fa +
+  theme(axis.title.x = element_text(margin = margin(t = 10))) # Changes the margin of the axis title.
+ma.fa <- modified.ma.fa # Re-assigns the ma.fa to include the modified axis title 
+
+
+## Combines the perimortem plots into overlapping plots for ease of visual comparison ##
+mp.fp <-
+  ggplot() +
+  geom_density_ridges(
+    data = males.peri.all.long,
+    aes(x = values, y = comp),
+    alpha = 0.5,
+    scale = 0.9,
+    size = 0.3,
+    fill = 'blue',
+  ) +
+  geom_density_ridges(
+    data = females.peri.all.long,
+    aes(x = values, y = comp),
+    alpha = 0.5,
+    scale = 0.9,
+    size = 0.3,
+    fill = 'goldenrod2'
+  ) +
+  ggtitle("Perimortem") +
+  xlab("Odds of Trauma (log scale)") +
+  ylab("") +
+  scale_fill_manual(values = c("Male" = "blue", "Female" = "goldenrod2")) +
+  theme(legend.position = "none") +
+  guides(fill = guide_legend(title = NULL)) +
+  scale_y_discrete(labels = c("Autonomous Community", "Regional", "State")) +
+  theme(axis.text.y = element_text(size = 13, color = 'black')) +
+  scale_x_continuous(
+    breaks = c(0, -1.79, -3.69, -5.70, -7.6),
+    labels = c("1:1", "1:6", "1:40", "1:300", "1:2000"),
+    limits = c(-8, 0)
+  ) +
+  theme_bw() +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5, size = 14)) +
+  theme(axis.text.x = element_text(size = 13, color = 'black')) +
+  theme(axis.text.y = element_text(size = 10, color = 'black'))
+mp.fp
+modified.mp.fp <- mp.fp +
+  theme(axis.title.x = element_text(margin = margin(t = 10))) # Changes the margin of the axis title.
+mp.fp <- modified.mp.fp # Re-assigns the ma.fa to include the modified axis title 
+
+
+## Combining the antemortem and perimortem plots with a shared legend ##
+figure.1 <-
+  ggarrange(
+    ma.fa,
+    mp.fp,
+    ncol = 1,
+    nrow = 2,
+    common.legend = TRUE,
+    legend = "right"
+  ) 
+tiff(filename = '/Users/thomassnyder/Desktop/figure1.tiff',
+     res = 300,
+     units = "cm",
+     width = 18,
+     height = 14)
+figure.1 # Returns figure one, showing the log odds of trauma for both types of trauma, for both males and females, for all three categories of sociopolitical system
+dev.off()
+
+
+
+
+#### Section 4 - Graphical Representation Probabilities ####
+
+## Generating graphics for viewing the results in terms of real numbers and probability, rather than the log of the odds ##
+# Formatting required function, sample size, and iterations 
+
+transform_logodds_prob <- function(x) {
+  p = exp(x) / (1 + exp(x))
+  return(p)
+} # Writes function for converting log odds to probabilities
+
+N <- 1e4 #Sets sample size
+iter <- 1e3 #Sets iteration counts
+
+
+## States ##
+
+# Note - procedure and logic is identical for Regional Cultural and autonomous communities, so only the states section is commented out.
+
+{
+  total_preds <- matrix(NA_real_,
+                        nrow = iter,
+                        ncol = 4) # Creates an empty matrix with 4 columns 
+  
+  for (i in 1:iter) {
+    lo_ma <- sample(results.dat$males.ante.state,
+                    size = 1)
+    lo_fa <- sample(results.dat$females.ante.state,
+                    size = 1)
+    lo_mp <- sample(results.dat$males.peri.state,
+                    size = 1)
+    lo_fp <- sample(results.dat$females.peri.state,
+                    size = 1) # Takes a sample of 1 from the relevant draws for each row in 'iter'
+    
+    probs <- map_dbl(c(lo_ma,
+                       lo_fa,
+                       lo_mp,
+                       lo_fp),
+                     transform_logodds_prob) # converts log odds draws to probabilities
+    
+    preds <- map_dbl(probs,
+                     ~ sum(sample(
+                       c(0, 1),
+                       size = N / 2,
+                       replace = T,
+                       prob = c(1 - .x, .x)
+                     ))) # generates predictions
+    
+    total_preds[i,] <- preds # stores predictions as the first column of total_preds
+  }
+  total_preds <- as.data.frame(total_preds) # converts total_preds to a dataframe
+  
+  colnames(total_preds) <- c("male_ante",
+                             "female_ante",
+                             "male_peri",
+                             "female_peri") # renames columns
+  total_preds
+  total_preds %>%
+    pivot_longer(1:4,
+                 names_to = "condition",
+                 values_to = "predicted_outcomes") %>%
+    group_by(condition) %>%
+    summarise(
+      avg = mean(predicted_outcomes),
+      s_d = sd(predicted_outcomes),
+      upper = avg + 1.96 * s_d,
+      lower = avg - 1.96 * s_d
+    ) %>%
+    ungroup() %>%
+    ggplot(aes(x = fct_reorder(condition, avg),
+               y = avg)) +
+    geom_point() +
+    geom_pointrange(aes(ymin = lower,
+                        ymax = upper)) +
+    coord_flip()
+  
+  total_preds %>%
+    pivot_longer(1:4,
+                 names_to = "condition",
+                 values_to = "predicted_outcomes") %>%
+    ggplot(aes(x = predicted_outcomes,
+               fill = condition)) +
+    geom_density()
+  long_data <-
+    pivot_longer(
+      total_preds,
+      cols = 1:4,
+      names_to = "condition",
+      values_to = "predicted_outcomes"
+    )
+  
+  state.gg.plot <- ggplot() +
+    geom_density(
+      data = long_data,
+      aes(x = predicted_outcomes,
+          group = condition, fill = condition),
+      alpha = 0.8,
+      size = 0.3,
+    ) +
+    labs(title = "Predicted Outcome Probability - States",
+         subtitle = "Assuming Population of 5000 Males and 5000 Females",
+         hjust = 0.5) +
+    scale_fill_viridis_d(
+      labels = c(
+        "Female Antemortem",
+        "Female Perimortem",
+        "Male Antemortem",
+        "Male Perimortem"
+      )
+    ) +
+    xlim(0, 1500) +
+    ylim(0, 0.025) +
+    ylab("Density") +
+    xlab("Predicted Outcome") +
+    guides(
+      fill = guide_legend(
+        title = "Sex and Trauma Type",
+        # Change legend title
+        title.theme = element_text(size = 12, face = "bold"),
+        # Customize title appearance
+        keywidth = 1.5,
+        # Adjust key width
+        keyheight = 1,
+        # Adjust key height
+        label.theme = element_text(size = 10, color = "black")  # Customize label appearance
+      ),
+      alpha = NULL
+    ) +
+    theme_minimal() +
+    theme(
+      plot.title = element_text(face = "bold", hjust = 0.5),
+      # Center-align the title
+      plot.subtitle = element_text(hjust = 0.5)
+    )# Remove alpha legend
+}
+
+
+## Regional Cultural Formations ##
+
+{
+  total_preds <- matrix(NA_real_,
+                        nrow = iter,
+                        ncol = 4)
+  
+  for (i in 1:iter) {
+    lo_ma <- sample(results.dat$males.ante.RCF,
+                    size = 1)
+    lo_fa <- sample(results.dat$females.ante.RCF,
+                    size = 1)
+    lo_mp <- sample(results.dat$males.peri.RCF,
+                    size = 1)
+    lo_fp <- sample(results.dat$females.peri.RCF,
+                    size = 1)
+    
+    probs <- map_dbl(c(lo_ma,
+                       lo_fa,
+                       lo_mp,
+                       lo_fp),
+                     transform_logodds_prob)
+    
+    preds <- map_dbl(probs,
+                     ~ sum(sample(
+                       c(0, 1),
+                       size = N / 2,
+                       replace = T,
+                       prob = c(1 - .x, .x)
+                     )))
+    
+    total_preds[i,] <- preds
+  }
+  
+  total_preds <- as.data.frame(total_preds)
+  
+  colnames(total_preds) <- c("male_ante",
+                             "female_ante",
+                             "male_peri",
+                             "female_peri")
+  
+  total_preds %>%
+    pivot_longer(1:4,
+                 names_to = "condition",
+                 values_to = "predicted_outcomes") %>%
+    group_by(condition) %>%
+    summarise(
+      avg = mean(predicted_outcomes),
+      s_d = sd(predicted_outcomes),
+      upper = avg + 1.96 * s_d,
+      lower = avg - 1.96 * s_d
+    ) %>%
+    ungroup() %>%
+    ggplot(aes(x = fct_reorder(condition, avg),
+               y = avg)) +
+    geom_point() +
+    geom_pointrange(aes(ymin = lower,
+                        ymax = upper)) +
+    coord_flip()
+  
+  total_preds %>%
+    pivot_longer(1:4,
+                 names_to = "condition",
+                 values_to = "predicted_outcomes") %>%
+    ggplot(aes(x = predicted_outcomes,
+               fill = condition)) +
+    geom_density()
+  long_data <-
+    pivot_longer(
+      total_preds,
+      cols = 1:4,
+      names_to = "condition",
+      values_to = "predicted_outcomes"
+    )
+  
+  rcf.gg.plot <- ggplot() +
+    geom_density(
+      data = long_data,
+      aes(x = predicted_outcomes,
+          group = condition, fill = condition),
+      alpha = 0.8,
+      size = 0.3,
+    ) +
+    labs(title = "Predicted Outcome Probability - Regional Cultural Frameworks",
+         subtitle = "Assuming Population of 5000 Males and 5000 Females",
+         hjust = 0.5) +
+    scale_fill_viridis_d(
+      labels = c(
+        "Female Antemortem",
+        "Female Perimortem",
+        "Male Antemortem",
+        "Male Perimortem"
+      )
+    ) +
+    ylab("Density") +
+    xlab("Predicted Outcome") +
+    xlim(0, 1500) +
+    ylim(0, 0.025) +
+    guides(
+      fill = guide_legend(
+        title = "Sex and Trauma Type",
+        # Change legend title
+        title.theme = element_text(size = 12, face = "bold"),
+        # Customize title appearance
+        keywidth = 1.5,
+        # Adjust key width
+        keyheight = 1,
+        # Adjust key height
+        label.theme = element_text(size = 10, color = "black")  # Customize label appearance
+      ),
+      alpha = NULL
+    ) +
+    theme_minimal() +
+    theme(
+      plot.title = element_text(face = "bold", hjust = 0.5),
+      # Center-align the title
+      plot.subtitle = element_text(hjust = 0.5)
+    )# Remove alpha legend
+}
+
+
+
+## Autonomous Communities ##
+
+{
+  total_preds <- matrix(NA_real_,
+                        nrow = iter,
+                        ncol = 4)
+  
+  for (i in 1:iter) {
+    lo_ma <- sample(results.dat$males.ante.auto,
+                    size = 1)
+    lo_fa <- sample(results.dat$females.ante.auto,
+                    size = 1)
+    lo_mp <- sample(results.dat$males.peri.auto,
+                    size = 1)
+    lo_fp <- sample(results.dat$females.peri.auto,
+                    size = 1)
+    
+    probs <- map_dbl(c(lo_ma,
+                       lo_fa,
+                       lo_mp,
+                       lo_fp),
+                     transform_logodds_prob)
+    
+    preds <- map_dbl(probs,
+                     ~ sum(sample(
+                       c(0, 1),
+                       size = N / 2,
+                       replace = T,
+                       prob = c(1 - .x, .x)
+                     )))
+    # Store the results in the total_preds matrix
+    total_preds[i,] <- preds
+  }
+  
+  total_preds <- as.data.frame(total_preds)
+  
+  colnames(total_preds) <- c("male_ante",
+                             "female_ante",
+                             "male_peri",
+                             "female_peri")
+  
+  total_preds %>%
+    pivot_longer(1:4,
+                 names_to = "condition",
+                 values_to = "predicted_outcomes") %>%
+    group_by(condition) %>%
+    summarise(
+      avg = mean(predicted_outcomes),
+      s_d = sd(predicted_outcomes),
+      upper = avg + 1.96 * s_d,
+      lower = avg - 1.96 * s_d
+    ) %>%
+    ungroup() %>%
+    ggplot(aes(x = fct_reorder(condition, avg),
+               y = avg)) +
+    geom_point() +
+    geom_pointrange(aes(ymin = lower,
+                        ymax = upper)) +
+    coord_flip()
+  
+  total_preds %>%
+    pivot_longer(1:4,
+                 names_to = "condition",
+                 values_to = "predicted_outcomes") %>%
+    ggplot(aes(x = predicted_outcomes,
+               fill = condition)) +
+    geom_density()
+  
+  long_data <-
+    pivot_longer(
+      total_preds,
+      cols = 1:4,
+      names_to = "condition",
+      values_to = "predicted_outcomes"
+    )
+  auto.gg.plot <- ggplot() +
+    geom_density(
+      data = long_data,
+      aes(x = predicted_outcomes,
+          group = condition, fill = condition),
+      alpha = 0.8,
+      size = 0.3,
+    ) +
+    labs(title = "Predicted Outcome Probability - Autonomous Communities",
+         subtitle = "Assuming Population of 5000 Males and 5000 Females",
+         hjust = 0.5) +
+    scale_fill_viridis_d(
+      labels = c(
+        "Female Antemortem",
+        "Female Perimortem",
+        "Male Antemortem",
+        "Male Perimortem"
+      )
+    ) +
+    xlim(0, 1500) +
+    ylab("Density") +
+    xlab("Predicted Outcome") +
+    guides(
+      fill = guide_legend(
+        title = "Sex and Trauma Type",
+        # Change legend title
+        title.theme = element_text(size = 12, face = "bold"),
+        # Customize title appearance
+        keywidth = 1.5,
+        # Adjust key width
+        keyheight = 1,
+        # Adjust key height
+        label.theme = element_text(size = 10, color = "black")  # Customize label appearance
+      ),
+      alpha = NULL
+    ) +
+    theme_minimal() +
+    ylim(0, 0.025) +
+    theme(
+      plot.title = element_text(face = "bold", hjust = 0.5),
+      # Center-align the title
+      plot.subtitle = element_text(hjust = 0.5)
+    )# Remove alpha legend
+  auto.gg.plot
+  
+}
+
+
+## Plotting all probabilistic graphs together with a shared legend)
+tiff(filename = '/Users/thomassnyder/Desktop/Figure 3.tiff',
+     units = "cm",
+     res = 300,
+     width = 19,
+     height = 15)
+ggarrange(
+  state.gg.plot,
+  rcf.gg.plot,
+  auto.gg.plot,
+  nrow = 3,
+  ncol = 1,
+  legend = "right",
+  common.legend = TRUE
+) #plots everything together with a shared legend
+dev.off()

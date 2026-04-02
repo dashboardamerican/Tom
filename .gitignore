@@ -1,0 +1,3 @@
+*.failed.html
+*.blocked
+.DS_Store

@@ -1,0 +1,5 @@
+asset_name,asset_type,status,source_url,notes
+supplement_pdf,pdf,link_only,https://pmc.ncbi.nlm.nih.gov/articles/instance/11536129/bin/pnas.2410078121.sapp.pdf,Official PMC supplement PDF; local download still blocked by the PMC proof-of-work gate.
+dataset_s1,csv,link_only,https://pmc.ncbi.nlm.nih.gov/articles/instance/11536129/bin/pnas.2410078121.sd01.csv,Official PMC Dataset S1 URL; not yet downloaded locally.
+software_s1,txt,link_only,https://pmc.ncbi.nlm.nih.gov/articles/instance/11536129/bin/pnas.2410078121.sd02.txt,Official PMC Software S1 URL; not yet downloaded locally.
+software_s2,txt,link_only,https://pmc.ncbi.nlm.nih.gov/articles/instance/11536129/bin/pnas.2410078121.sd03.txt,Official PMC Software S2 URL; not yet downloaded locally.

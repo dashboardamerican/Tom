@@ -1,0 +1,20 @@
+Worker 2 fetch log
+
+Resolved paper:
+- Kuzminsky SC, Snyder TJ, Tung TA. The limited efficacy of 3D models for teaching students sex estimations based on cranial traits: A case for investment in osteology teaching labs.
+- International Journal of Osteoarchaeology. 2020;30(2):275-280.
+- DOI: 10.1002/oa.2841
+
+Source discovery:
+- Snyder profile on Academia.edu exposed the work title and a download endpoint:
+  https://ucdavis.academia.edu/ThomasSnyder
+  https://www.academia.edu/attachments/97891397/download_file?s=profile
+
+Outcome:
+- The attachment endpoint redirected to Academia signup for an unauthenticated session.
+- Wiley DOI landing pages also returned Cloudflare 403/managed challenge from this environment.
+- No public PDF or supplemental dataset was retrievable without authentication.
+
+Notes:
+- The two local failure files both pointed to the same article, so there is no second distinct paper to download here.
+- I did not find any clearly linked public dataset or supplementary file for this article.

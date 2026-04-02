@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Breaking Point — NSF SAP Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+  :root {
+    --text: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --accent: #8b2500;
+    --accent-light: #a83200;
+    --bg: #fefcf9;
+    --bg-inset: #f5f0ea;
+    --border: #d4c9b8;
+    --highlight: #fff8e7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.72;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 32px 120px;
+  }
+
+  .program-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .meta-block {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    border-left: 3px solid var(--accent);
+    padding-left: 18px;
+    margin-bottom: 48px;
+  }
+  .meta-block strong { color: var(--text); font-weight: 600; }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 56px;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 36px;
+    margin-bottom: 12px;
+  }
+
+  p { margin-bottom: 16px; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+
+  .key-statement {
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 12px 0 12px 20px;
+    margin: 28px 0;
+    line-height: 1.55;
+  }
+
+  .inset {
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 16px;
+  }
+  .inset p:last-child { margin-bottom: 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 28px;
+    font-size: 15px;
+  }
+  th {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--bg-inset);
+    border-bottom: 2px solid var(--border);
+    color: var(--text-secondary);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  td:last-child { color: var(--text-secondary); }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--text); }
+
+  .budget-table td:last-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .budget-table tr.total td {
+    font-weight: 700;
+    border-top: 2px solid var(--text);
+    color: var(--text);
+  }
+
+  .hypothesis {
+    background: var(--highlight);
+    border-left: 3px solid var(--accent);
+    padding: 14px 20px;
+    margin: 12px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .hypothesis .h-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .hypothesis p { margin-bottom: 0; font-size: 16px; }
+
+  ul, ol { margin: 12px 0 20px 24px; }
+  li { margin-bottom: 8px; }
+  li::marker { color: var(--accent); }
+
+  .references {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+  .references p {
+    margin-bottom: 8px;
+    padding-left: 28px;
+    text-indent: -28px;
+  }
+
+  .footer {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+
+  @media print {
+    body { font-size: 11pt; background: white; }
+    .page { max-width: 100%; padding: 0; }
+    h2 { break-after: avoid; }
+    table, .inset, .hypothesis { break-inside: avoid; }
+  }
+
+  @media (max-width: 640px) {
+    .page { padding: 32px 18px 80px; }
+    h1 { font-size: 24px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="program-label">NSF Security and Preparedness (SAP) &mdash; Project Description</div>
+
+<h1>The Breaking Point: A Global AI Platform for Understanding When Civilizations Turn Violent</h1>
+
+<div class="meta-block">
+  <strong>PI:</strong> Thomas J. Snyder, Department of Anthropology, New York University<br>
+  <strong>Co-PI:</strong> Randall Haas, Department of Anthropology, University of Wyoming<br>
+  <strong>Co-PI:</strong> ML/Computer Science collaborator &mdash; TBD<br>
+  <strong>Co-PI:</strong> Peruvian institutional co-investigator &mdash; TBD<br>
+  <strong>Amount:</strong> $499,000 over 36 months<br>
+  <strong>Program:</strong> PD 19-118Y
+</div>
+
+<hr>
+
+<h2>1. Introduction and Significance</h2>
+
+<p>The relationship between environmental stress and political violence remains one of the most consequential and least resolved questions in security studies. Despite decades of quantitative research, the modern literature has produced contradictory findings. Burke et al. (2009) reported a strong relationship between temperature and civil conflict in Africa, while Buhaug (2010) found no such relationship using different specifications on the same dataset. A subsequent meta-analysis by Hsiang et al. (2013) concluded that climatic deviations systematically increase conflict risk, and although a subsequent reconciliation of the Burke-Buhaug disagreement found that both datasets are broadly consistent with a climate-conflict link when properly analyzed (Hsiang and Meng, 2014), the debate has not been resolved to the satisfaction of the broader research community. A National Research Council panel convened to evaluate the evidence concluded that robust, generalizable findings regarding the relationship between climate and conflict have not yet been established (NRC, 2013).</p>
+
+<p>This impasse is not principally a statistical problem. It reflects a fundamental limitation of the available data. Modern conflict studies operate at limited timescales&mdash;typically spanning decades rather than centuries or millennia&mdash;and within cultural and political contexts shaped by European colonialism, global markets, and Cold War-era arms proliferation (Robbins Schug et al., 2019; Robbins Schug, 2020). The result is a literature rich in statistical sophistication but poor in causal clarity, where the confounding variables are as numerous and as consequential as the variables of interest.</p>
+
+<p>The cultural breadth and temporal depth of the archaeological record provide a means of investigating these dynamics across a broader range of ecological and political contexts than the modern data can offer (Douglass and Cooper, 2020; Burke et al., 2021). Bioarchaeological research is uniquely situated to evaluate questions about the effects of environmental fluctuations on human behaviors, because life experiences manifest themselves in the skeleton through a process of embodiment, potentially reflecting disease, violence, and malnutrition, or the lack thereof (Walker, 2001; Armelagos, 2003; Sofaer, 2006; Tung, 2021). A depressed cranial fracture is not a proxy for interpersonal violence&mdash;it is a direct physical record of violence, preserved in the individual who experienced it.</p>
+
+<p>Yet despite the enormous potential of the bioarchaeological record, the data have never been unified, standardized, or analyzed at the scale necessary to address questions of broad human significance. Published trauma data sit fragmented across thousands of publications, in dozens of languages, compiled by hundreds of analysts using variable diagnostic criteria. No global database of interpersonal violence exists. No common classification standard exists. No computational infrastructure exists to extract, link, and model these data across civilizational traditions.</p>
+
+<p>This project proposes to build that infrastructure. We describe the development of a suite of AI-powered tools for the systematic extraction, classification, and analysis of violence data from the bioarchaeological record, and we deploy these tools to investigate the central unresolved question in the climate-security literature: <strong>what determines whether a civilization&rsquo;s institutions hold or break under exogenous pressure, and is the answer universal across independent cultural traditions?</strong></p>
+
+<p>The pre-contact Andes serve as the primary study region, where we have compiled the most comprehensive bioarchaeological violence database for any world region (Snyder and Arkush, 2024). We then test whether the patterns observed in the Andes generalize to the Classic Maya, the pre-contact US Southwest, and Medieval Europe&mdash;three independent civilizational contexts where environmental stress, institutional change, and skeletal evidence of violence co-occur.</p>
+
+<h2>2. Background</h2>
+
+<h3>2.1. The Andean Natural Experiment</h3>
+
+<p>As one of the most environmentally variable landscapes in the world, the South American Andes present an ideal opportunity to investigate how people respond and adapt to rapid environmental change (Snyder and Haas, 2023). People have inhabited the extreme environments of the Andes for at least 13,000 years, developing an impressive suite of cultural and biological adaptations (Dillehay and Kolata, 2004; Silverman and Isbell, 2008; Lindo and DeGiorgio, 2021). The period from ca. AD 200 to 1530 encompasses three distinct modes of political organization: the Wari and Tiwanaku states (Middle Horizon, ca. AD 500&ndash;1000), the politically fragmented Late Intermediate Period (ca. AD 1000&ndash;1400), and the Inca Empire (Late Horizon, ca. AD 1400&ndash;1530).</p>
+
+<p>Critically, this sequence includes the Medieval Climate Anomaly (MCA), a centuries-long global climate perturbation that occurred from ca. AD 950&ndash;1300 (L&uuml;ning et al., 2019). Within the Andes, some scholars argue that enduring drought caused by the MCA may have played a causal role in the decline of Wari and Tiwanaku (Binford et al., 1997; Kolata et al., 2000). Drought-induced resource scarcity appears to have jeopardized critical cycles of reciprocity and exchange between elites and commoners, destabilizing the sociopolitical and cultural system (Ortloff and Kolata, 1993; Janusek, 2008). Other scholars suggest that drought was unlikely to have affected agricultural productivity to the degree implied by this model (Erickson, 1999), or that the temporal resolution of paleoclimatological reconstructions does not permit strong claims regarding the effect of climate change on sociopolitical stability (Marsh et al., 2023).</p>
+
+<p>This disagreement points to the central analytical challenge of the present project: environmental stress and institutional change co-occur in the archaeological record at the MH&ndash;LIP transition, and the temporal resolution of existing data has been insufficient to determine which is the proximate driver of the well-documented increase in interpersonal violence during this period.</p>
+
+<h3>2.2. Violence, Gender, and Political Organization</h3>
+
+<p>The relationship between sociopolitical organization and violence has been formulated most popularly as the contrast between a Hobbesian &ldquo;war of all against all&rdquo; and Rousseau&rsquo;s &ldquo;noble savage&rdquo; (Hobbes, 1651; Rousseau, 1762; Steinberger, 2008). While these framings are overly simplistic, the question of whether increasing political complexity reduces or restructures violence remains actively debated (Giddens, 1985; Pinker, 2011; Graeber and Wengrow, 2021).</p>
+
+<p>In a recent analysis (Snyder and Arkush, 2024), we investigated the frequency and type of violence experienced by adult males and females across three categories of sociopolitical organization in the Andes: autonomous communities, regional cultural formations, and states. Using a database of 8,607 adults from 169 publications and over 155 sites, we constructed a multinomial logistic regression using Bayesian Hamiltonian Monte Carlo methods. Our results indicate that biological sex, rather than just sociopolitical organization, had an important impact on the experience of interpersonal conflict. Males display similar odds of cranial trauma across all forms of sociopolitical organization. Females in state societies, by contrast, had dramatically reduced odds of encountering lethal (perimortem) violence compared to females in autonomous communities. This finding complicates the notion that increasing sociopolitical complexity leads straightforwardly to decreasing interpersonal violence, and highlights the importance of gender in understanding the human history of violence.</p>
+
+<p>What remains untested is how these gendered patterns of violence change <em>during</em> institutional transitions&mdash;specifically, whether the protective effect of state governance on female populations reverses during collapse, and whether this reversal precedes, accompanies, or follows changes in male violence rates.</p>
+
+<h3>2.3. Limitations of Prior Work</h3>
+
+<p>Our published analyses established a robust correlation between environmental stress and highland violence (Snyder and Haas, 2023) and demonstrated that political organization and gender jointly structure violence exposure across the Andean record (Snyder and Arkush, 2024). However, these studies share three limitations that the present project addresses:</p>
+
+<p><strong>Temporal resolution.</strong> With a mean site date span of 373 years, we cannot determine at present whether violence spikes during drought or after state collapse, since both occurred within the same multi-century window. Although AMS radiocarbon dates for each individual would be preferable, such specificity has been unavailable for most samples (Snyder and Haas, 2023). This project addresses this limitation through strategic radiocarbon dating combined with Bayesian chronological modeling.</p>
+
+<p><strong>Trauma classification.</strong> Our binary coding (trauma: present/absent) cannot distinguish interpersonal violence from accidental injury, nor characterize violence type. Information regarding fracture location, injury recidivism, and fracture morphology&mdash;all important for understanding the varied forms of violence in the archaeological past (Arkush and Tung, 2013; Tung, 2021; Scaffidi and Tung, 2020)&mdash;has not been systematically compiled at the scale necessary for population-level analysis. This project develops computer vision methods to extract this information from existing photographs and targeted 3D scans.</p>
+
+<p><strong>Single climate proxy.</strong> Our published model relies on ice accumulation rates at the Quelccaya Glacier as the sole climate indicator. While Quelccaya provides an exceptional record, its geographic specificity limits applicability for sites distant from the glacier. Integration of multiple paleoclimate records will provide spatially distributed, higher-resolution environmental data.</p>
+
+<h2>3. Research Design</h2>
+
+<h3>3.1. The Global Violence Archive</h3>
+
+<p>The core infrastructure deliverable of this project is an open, continuously expanding database of interpersonal violence across human history, supported by three computational systems.</p>
+
+<div class="inset">
+<p><strong>BioArchExtract.</strong> A large language model pipeline for the semi-automated extraction of structured violence data from bioarchaeological publications. The system processes PDFs through layout-aware document analysis, applies schema-enforced extraction prompts to identify site name, coordinates, sample size, trauma counts by sex and type, date range, political context, and source, and cross-validates extracted fields for internal consistency. Records above a confidence threshold undergo rapid human verification; records below threshold receive full expert review. We have built and tested a prototype on the Andean literature, where the known CTDA provides a validation corpus. The production system will be extended to the global bioarchaeological literature, estimated at 2,000&ndash;5,000 publications containing usable violence data.</p>
+</div>
+
+<div class="inset">
+<p><strong>CranialTraumaNet.</strong> A deep learning model for the detection, location, and classification of cranial fractures from photographs or 3D surface scans. The model outputs fracture location mapped to a standardized cranial coordinate system, morphological type (depressed, linear, radiating), estimated mechanism, and healing stage. The critical design decision is that the model operates on two-dimensional photographs as well as 3D meshes. Museum collections worldwide maintain catalog photographs of their skeletal holdings&mdash;taken for inventory rather than research&mdash;that contain fracture information which has never been systematically extracted. Training data will consist of 200 expert-annotated crania from Andean collections, augmented with published photographs from the bioarchaeological literature.</p>
+</div>
+
+<div class="inset">
+<p><strong>PaleoLink.</strong> A cross-database record matching system that identifies when records across different publications and databases refer to the same archaeological site or individual skeleton. The same individual may appear in a trauma study, an isotope study, and a demographic analysis under different catalog numbers and site name transliterations. PaleoLink uses fuzzy string matching, coordinate proximity, and contextual embeddings to link published isotope data to published trauma data to published radiocarbon dates&mdash;enabling analyses that previously would have required new sample collection.</p>
+</div>
+
+<h3>3.2. Existing Data Mining</h3>
+
+<p>A guiding principle of this project is that substantial analytical gains can be achieved by systematically compiling and linking existing observations before undertaking new data collection. Prior to visiting any museum or collecting any new samples, we will mine the following existing data sources:</p>
+
+<p><strong>Published radiocarbon dates.</strong> Hundreds of radiocarbon dates from Andean archaeological sites exist in published site reports and supplementary materials. BioArchExtract will compile these into a unified chronological database. Integrated into Bayesian chronological models (OxCal; Bronk Ramsey, 2009) with stratigraphic relationships from original excavation records, existing dates may tighten temporal resolution for many CTDA sites from centuries to decades without new laboratory work.</p>
+
+<p><strong>Published isotope data.</strong> Carbon, nitrogen, oxygen, and strontium isotope values for hundreds of Andean individuals have been published in a substantial body of work (Tung and Knudson, 2008, 2011, 2018; Knudson, 2009; Scaffidi and Tung, 2020; Zimmer-Dauphinee et al., 2020). PaleoLink will match these to CTDA records where the same individuals or sites appear in both datasets, creating what may be the first linked violence-diet-mobility dataset for the Andes without collecting new samples.</p>
+
+<p><strong>Existing photographs and 3D scans.</strong> We will contact the 15 institutions holding key CTDA collections to request access to catalog photographs and any existing 3D or CT scans produced for other research purposes. CranialTraumaNet will extract fracture location data from these existing images, enabling population-level fracture distribution analysis without museum visits for many collections.</p>
+
+<p><strong>Paleoclimate proxy records.</strong> Published ice core, speleothem, and lake sediment data from NOAA and PANGAEA archives will be compiled into a spatially distributed environmental field via Gaussian process regression (Rasmussen and Williams, 2006). Each CTDA site will receive a probabilistic environmental estimate with principled uncertainty, replacing the single-glacier point estimate used in prior work (Snyder and Haas, 2023).</p>
+
+<h3>3.3. Targeted New Observations</h3>
+
+<p>After the compilation and linking of existing data reveals what can and cannot be resolved from published sources, we will undertake targeted new observations to fill specific gaps:</p>
+
+<p><strong>Radiocarbon dating.</strong> We will obtain AMS radiocarbon dates for 50&ndash;75 individual crania from sites where Bayesian models of compiled dates indicate insufficient temporal resolution to separate institutional collapse from environmental stress at the MH&ndash;LIP transition. Candidate specimens will be prescreened using FTIR spectroscopy to assess collagen preservation. This targeted approach requires approximately half the sampling scope of a conventional campaign because existing dates fill many gaps.</p>
+
+<p><strong>Stable isotope analysis.</strong> After PaleoLink identifies which trauma-coded individuals already have published isotope data, we will sample the remainder&mdash;estimated at 50&ndash;75 individuals&mdash;where the question of whether trauma victims exhibit dietary stress or non-local isotopic signatures cannot be answered from existing data. Collagen extraction will be conducted in parallel with radiocarbon sample preparation to minimize additional destructive sampling.</p>
+
+<p><strong>3D scanning and post-cranial recording.</strong> Museum visits will target specimens flagged by CranialTraumaNet as ambiguous from catalog photographs. High-resolution video-based photogrammetry (smartphone capture on turntable, frame extraction, reconstruction in Agisoft Metashape) achieves sub-millimeter surface resolution at approximately $5 per specimen and a throughput of 80&ndash;100 specimens per day. During these visits, we will additionally record post-cranial fractures (forearm, rib, hand, tibia)&mdash;data that have never been compiled for the Andes at any scale. Post-cranial data provide a critical control: if cranial and forearm (parry) fractures correlate with environmental stress but tibial fractures do not, the interpersonal violence interpretation is supported. If all fracture types correlate equally, accidental injury remains a confounder.</p>
+
+<h3>3.4. Hypotheses</h3>
+
+<p>We operationalize the central research question as four testable hypotheses derived from competing models in the climate-security literature:</p>
+
+<div class="hypothesis">
+  <div class="h-label">H1 &mdash; Resource Scarcity (Neo-Malthusian)</div>
+  <p>Cranial trauma rates covary with environmental stress at decadal resolution regardless of political context. If resource scarcity directly drives violence, the relationship should hold both during intact state governance and after state collapse.</p>
+</div>
+
+<div class="hypothesis">
+  <div class="h-label">H2 &mdash; Institutional Fragility</div>
+  <p>Cranial trauma rates increase significantly only after institutional collapse, not during environmental stress under intact state authority. If institutional fragility is the proximate cause of violence, drought during the Middle Horizon (with Wari and Tiwanaku intact) should not produce the same violence spike as drought during the LIP (without supra-community governance).</p>
+</div>
+
+<div class="hypothesis">
+  <div class="h-label">H3 &mdash; Gendered Institutional Buffering</div>
+  <p>Building on our finding that states dramatically reduce perimortem trauma for females but not males (Snyder and Arkush, 2024), we test whether institutional collapse reverses this protection&mdash;and whether the loss of protection for women precedes, accompanies, or follows changes in male violence exposure.</p>
+</div>
+
+<div class="hypothesis">
+  <div class="h-label">H4 &mdash; Cross-Civilizational Universality</div>
+  <p>The interaction of environmental stress, institutional fragility, and economic diversity that predicts violence in the Andes also predicts violence in independent civilizational traditions&mdash;the Classic Maya (Kennett et al., 2012), the pre-contact US Southwest (Kohler et al., 2014), and Medieval Europe (Campbell, 2016)&mdash;tested via transfer learning on a model trained only on Andean data.</p>
+</div>
+
+<h3>3.5. Analytical Methods</h3>
+
+<p><strong>Causal forest estimation.</strong> We will apply causal forest methods (Athey and Imbens, 2016; Wager and Athey, 2018) to estimate heterogeneous treatment effects of environmental stress on violence, conditioned on institutional regime, economic diversity, elevation, sex, and population density. Unlike the generalized linear mixed models used in our prior work (Snyder and Haas, 2023) and the Bayesian multinomial models of Snyder and Arkush (2024), causal forests discover interaction structure from data rather than requiring pre-specification of interaction terms. This is important because the security-relevant question is not whether environmental stress causes violence on average, but for which populations and under what conditions it does so&mdash;a heterogeneous treatment effects problem that conventional regression is poorly suited to address.</p>
+
+<p><strong>Cross-civilizational transfer.</strong> The causal forest trained on Andean data will be applied, without retraining, to parallel datasets compiled for the Classic Maya, the US Southwest, and Medieval Europe. If the model transfers&mdash;that is, if it predicts violence outcomes in civilizations it has never seen&mdash;the underlying dynamics are likely general properties of human political organization rather than artifacts of Andean cultural history. If it fails, the pattern of failure will identify which aspects of the climate-institution-violence relationship are universal and which are culturally contingent.</p>
+
+<p><strong>Gaussian path analysis.</strong> We will extend the path-analytic framework developed in our ongoing work (Snyder, Grote, and Schach, in review) connecting environmental variability to metabolic stress. Violence will be added as a downstream variable and institutional regime as a moderator, testing the full causal chain: environmental stress &rarr; metabolic stress &rarr; violence, moderated by institutional capacity.</p>
+
+<h2>4. Significance and Broader Impacts</h2>
+
+<h3>4.1. Methodological Contribution</h3>
+
+<p>The three computational tools developed in this project&mdash;BioArchExtract, CranialTraumaNet, and PaleoLink&mdash;address systemic bottlenecks that have constrained bioarchaeological research for decades. Manual literature extraction, expert-dependent fracture classification, and the inability to link records across publications have collectively limited the field to regional case studies that cannot be systematically compared. We propose that the combination of large language models for literature mining, computer vision for fracture analysis, and record-linking algorithms for cross-database integration represents something of a phase transition in what the discipline can do. We draw an analogy to other fields where shared, open, continuously growing data infrastructure&mdash;GenBank in genomics, the Sloan Digital Sky Survey in astronomy&mdash;catalyzed a shift from individual research programs to community-scale science.</p>
+
+<p>All tools and data products will be released as open-source resources. Any researcher with museum access and a camera will be able to contribute standardized trauma data to the Global Violence Archive. Our aspiration is that the platform outlasts any single grant cycle and grows through community contribution.</p>
+
+<h3>4.2. Security Relevance</h3>
+
+<p>This project directly addresses the SAP program&rsquo;s focus on &ldquo;security implications of natural hazards and stressors&rdquo; and &ldquo;political violence and state stability.&rdquo; If the institutional fragility model (H2) is supported, the highest-risk regions for violence under environmental stress are not simply those facing the worst environmental projections, but those where stress intersects with weak governance&mdash;a finding with direct implications for how intelligence agencies model state fragility and how development organizations prioritize interventions in vulnerable regions. We note that specific violence rates are not inherent outcomes of environmental change but are in large part culturally contingent, and thus manageable or altogether avoidable (Snyder and Haas, 2023). The archaeological record offers a means of identifying which conditions make violence more or less likely, without the confounds that limit modern analyses.</p>
+
+<h3>4.3. Civilizational Scope</h3>
+
+<p>The Andes represent one of only a handful of independent civilizational traditions in human history&mdash;a case in which complex societies, states, and empires emerged without contact with Eurasian civilizations. If the interaction of environmental stress, institutional fragility, and economic diversity predicts violence in the Andes and in independently derived civilizational contexts in Mesoamerica, North America, and Europe, this would suggest a general property of human political organization rather than a contingent outcome of a single cultural lineage. Establishing whether this generality holds is the foundational question for a comparative science of civilizational resilience.</p>
+
+<h2>5. Prior Work</h2>
+
+<ul>
+  <li><strong>Cranial Trauma Database of the Andes (CTDA):</strong> 155+ sites, 8,607 adults, 169 publications, spanning 10,000 years&mdash;the largest compiled violence database for any world region (Snyder and Arkush, 2024, <em>PNAS</em>)</li>
+  <li><strong>Climate-violence analysis:</strong> 2.4&times; increase in violence odds per 10 cm decrease in ice accumulation in highland contexts; no effect on coast (Snyder and Haas, 2023, <em>Quaternary Research</em>)</li>
+  <li><strong>Political organization and gender:</strong> States dramatically reduce female perimortem trauma; male violence constant across political complexity. First large-scale quantitative test (Snyder and Arkush, 2024, <em>PNAS</em>)</li>
+  <li><strong>Metabolic stress pathway:</strong> Gaussian path analysis connecting precipitation variability to fertility and metabolic stress over 5 millennia (Snyder, Grote, and Schach, in review, <em>Science Advances</em>)</li>
+  <li><strong>Remote sensing methods:</strong> Experienced surveyors detect up to 20% of known sites via satellite (Snyder and Haas, 2024, <em>PLoS ONE</em>)</li>
+  <li><strong>Isotopic analysis:</strong> Stable isotope reconstruction of infant/maternal diet at Conchopata in the Wari heartland (Tung, Whittemore, and Snyder, 2024, <em>Chungar&aacute;</em>)</li>
+  <li><strong>3D osteological assessment:</strong> Evaluation of 3D cranial models for teaching sex estimation (Kuzminsky and Snyder, 2020, <em>Int J Osteoarchaeology</em>)</li>
+  <li><strong>New geographic expansion:</strong> Ongoing analysis of trauma and environmental change over 3,000 years in the Lambayeque Valley Complex, north coast Peru (presented at PPA, 2025)</li>
+</ul>
+
+<h2>6. Deliverables</h2>
+
+<h3>Open-Source Tools</h3>
+<table>
+  <thead><tr><th>Tool</th><th>Function</th></tr></thead>
+  <tbody>
+    <tr><td><strong>BioArchExtract</strong></td><td>LLM pipeline for extracting structured violence data from bioarchaeological publications</td></tr>
+    <tr><td><strong>CranialTraumaNet</strong></td><td>Computer vision model for fracture detection, location, and classification from photographs or 3D scans</td></tr>
+    <tr><td><strong>PaleoLink</strong></td><td>Cross-database record matcher linking trauma, isotope, dating, and settlement data for the same individuals and sites</td></tr>
+    <tr><td><strong>PaleoCATE</strong></td><td>Causal forest implementation for archaeological datasets with temporal uncertainty</td></tr>
+  </tbody>
+</table>
+
+<h3>Data Products</h3>
+<table>
+  <thead><tr><th>Dataset</th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Global Violence Archive v1.0</strong></td><td>Expanded CTDA (300+ Andean sites) with initial compilations for the Maya, US Southwest, and Europe</td></tr>
+    <tr><td><strong>Andean Radiocarbon Compilation</strong></td><td>All published &sup1;&sup4;C dates from CTDA sites, integrated into Bayesian chronological models</td></tr>
+    <tr><td><strong>Andean Isotope Compilation</strong></td><td>Published stable isotope values linked to CTDA records via PaleoLink</td></tr>
+    <tr><td><strong>Multi-proxy Climate Field</strong></td><td>GP-interpolated environmental surfaces with uncertainty quantification</td></tr>
+  </tbody>
+</table>
+
+<h3>Target Publications</h3>
+<ol>
+  <li>The Global Violence Archive: AI-powered infrastructure for the bioarchaeology of violence (<em>J. Archaeological Method and Theory</em> or <em>PNAS</em>)</li>
+  <li>Institutional collapse vs. environmental stress: a causal forest analysis of Andean violence with refined chronology (<em>Science</em> or <em>Nature Human Behaviour</em>)</li>
+  <li>Gendered violence across institutional transitions in the pre-contact Andes (<em>American Journal of Biological Anthropology</em>)</li>
+  <li>Cross-civilizational transfer: do the conditions that break one civilization predict the breaking of others? (<em>PNAS</em> or <em>Science Advances</em>)</li>
+  <li>CranialTraumaNet: validation and benchmarking of automated fracture classification (<em>Journal of Archaeological Science</em>)</li>
+</ol>
+
+<h2>7. Timeline</h2>
+
+<table>
+  <thead><tr><th>Period</th><th>Activity</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Months 1&ndash;6</strong></td><td>BioArchExtract deployed on Andean literature and validated against the known CTDA. Published radiocarbon dates and isotope values compiled. PaleoLink development and testing. Requests to 15 institutions for catalog photographs and existing scans. Paleoclimate proxy compilation and GP climate field construction.</td></tr>
+    <tr><td><strong>Months 7&ndash;12</strong></td><td>BioArchExtract extended to Maya, Southwest, and European literature. CranialTraumaNet training on expert-annotated crania and existing photographs. Bayesian chronological models constructed from compiled dates. First linked violence-isotope analyses from existing data. Gap analysis identifies targets for museum visits.</td></tr>
+    <tr><td><strong>Months 13&ndash;18</strong></td><td>Museum trip 1: targeted 3D scanning, post-cranial recording, radiocarbon and isotope sampling at highest-priority sites. CranialTraumaNet validation. Causal forest models on refined Andean data.</td></tr>
+    <tr><td><strong>Months 19&ndash;24</strong></td><td>Laboratory results from Batch 1 samples. Museum trip 2 if gap analysis warrants. Cross-civilizational transfer experiments begin. Platform paper submitted.</td></tr>
+    <tr><td><strong>Months 25&ndash;30</strong></td><td>Full statistical modeling of H1&ndash;H4. Cross-civilizational results. Modern risk surface proof-of-concept.</td></tr>
+    <tr><td><strong>Months 31&ndash;36</strong></td><td>All tools packaged and released open-source. GVA v1.0 deposited in public repository. Remaining papers submitted. Policy brief. Conference dissemination.</td></tr>
+  </tbody>
+</table>
+
+<h2>8. Budget</h2>
+
+<table class="budget-table">
+  <thead><tr><th>Category</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr><td>Radiocarbon dating (75 samples &times; $350, incl. FTIR prescreening)</td><td>$26,250</td></tr>
+    <tr><td>Stable isotope analysis (75 &times; $20)</td><td>$1,500</td></tr>
+    <tr><td>Travel (1&ndash;2 targeted museum trips, PI + graduate student)</td><td>$25,000</td></tr>
+    <tr><td>Graduate students (2 students, 2 years each, stipend + tuition)</td><td>$180,000</td></tr>
+    <tr><td>Cloud computing (GPU training, LLM API, GP regression)</td><td>$12,000</td></tr>
+    <tr><td>Co-PI support (Peruvian institution)</td><td>$15,000</td></tr>
+    <tr><td>Software and equipment</td><td>$3,000</td></tr>
+    <tr><td>Publication costs (5 papers, open access)</td><td>$18,000</td></tr>
+    <tr><td>Data sharing and collaboration agreements</td><td>$5,000</td></tr>
+    <tr><td>Indirect costs (NYU negotiated rate)</td><td>$213,250</td></tr>
+    <tr class="total"><td><strong>Total</strong></td><td>$499,000</td></tr>
+  </tbody>
+</table>
+
+<h2>9. Broader Impacts</h2>
+
+<p><strong>Training.</strong> The project will support two graduate students and provide cross-disciplinary training in bioarchaeology, machine learning, and security studies. The Peruvian co-PI and their students will be full intellectual partners with co-authorship on all publications, consistent with ethical best practices for international collaborative research on cultural heritage.</p>
+
+<p><strong>Open infrastructure.</strong> All tools, data, and code will be released as open-source resources. We anticipate that BioArchExtract in particular may find broad utility beyond violence research, as the extraction and standardization challenges it addresses are common to any bioarchaeological meta-analysis.</p>
+
+<p><strong>Policy engagement.</strong> As an exploratory component, we will construct a proof-of-concept modern risk surface mapping the historically validated interaction of environmental stress, institutional fragility, and economic diversity onto current state indicators (Fragile States Index, World Governance Indicators). We emphasize that this is not a prediction in the operational sense; it is a historically grounded hypothesis about where the structural conditions for violence are most concentrated, intended to complement rather than replace existing intelligence assessments.</p>
+
+<h2>10. Results from Prior NSF Support</h2>
+
+<p>The PI received an NSF Doctoral Dissertation Research Improvement Grant (2024, $25,852) supporting dissertation research on quantitative approaches to the bioarchaeology of climate and social change in the Andes. This award supported the development of the statistical framework, the compilation of the CTDA, and the preliminary analyses that underpin this proposal, resulting in publications in <em>PNAS</em>, <em>Quaternary Research</em>, <em>PLoS ONE</em>, and a manuscript currently in review at <em>Science Advances</em>.</p>
+
+<hr>
+
+<h2>References Cited</h2>
+
+<div class="references">
+<p>Armelagos, G.J. (2003). Bioarchaeology as anthropology. <em>Archeological Papers of the American Anthropological Association</em> 13:27&ndash;40.</p>
+<p>Athey, S., Imbens, G. (2016). Recursive partitioning for heterogeneous causal effects. <em>PNAS</em> 113:7353&ndash;7360.</p>
+<p>Binford, M.W., et al. (1997). Climate variation and the rise and fall of an Andean civilization. <em>Quaternary Research</em> 47:235&ndash;248.</p>
+<p>Bronk Ramsey, C. (2009). Bayesian analysis of radiocarbon dates. <em>Radiocarbon</em> 51:337&ndash;360.</p>
+<p>Buhaug, H. (2010). Climate not to blame for African civil wars. <em>PNAS</em> 107:16477&ndash;16482.</p>
+<p>Burke, M.B., et al. (2009). Warming increases the risk of civil war in Africa. <em>PNAS</em> 106:20670&ndash;20674.</p>
+<p>Campbell, B.M.S. (2016). <em>The Great Transition: Climate, Disease, and Society in the Late-Medieval World.</em> Cambridge University Press.</p>
+<p>Douglass, K., Cooper, J. (2020). Archaeology, environmental justice, and climate change on islands of the Caribbean and southwestern Indian Ocean. <em>PNAS</em> 117:8254&ndash;8262.</p>
+<p>Erickson, C.L. (1999). Neo-environmental determinism and agrarian &ldquo;collapse&rdquo; in Andean prehistory. <em>Antiquity</em> 73:634&ndash;642.</p>
+<p>Graeber, D., Wengrow, D. (2021). <em>The Dawn of Everything: A New History of Humanity.</em> Penguin UK.</p>
+<p>Hsiang, S.M., et al. (2013). Quantifying the influence of climate on human conflict. <em>Science</em> 341:1235367.</p>
+<p>Hsiang, S.M., Meng, K.C. (2014). Reconciling disagreement over climate&ndash;conflict results in Africa. <em>PNAS</em> 111(6):2100&ndash;2103.</p>
+<p>Janusek, J.W. (2008). <em>Ancient Tiwanaku.</em> Cambridge University Press.</p>
+<p>Kennett, D.J., et al. (2012). Development and disintegration of Maya political systems in response to climate change. <em>Science</em> 338:788&ndash;791.</p>
+<p>Knudson, K.J. (2009). Oxygen isotope analysis in a land of environmental extremes. <em>Int J Osteoarchaeology</em> 19:171&ndash;191.</p>
+<p>Giddens, A. (1985). <em>The Nation-State and Violence: Volume Two of A Contemporary Critique of Historical Materialism.</em> Polity Press.</p>
+<p>Kohler, T.A., Ortman, S.G., Grundtisch, K.E., Fitzpatrick, C.M., Cole, S.M. (2014). The better angels of their nature: declining violence through time among prehispanic farmers of the Pueblo Southwest. <em>American Antiquity</em> 79(3):444&ndash;464.</p>
+<p>Kolata, A.L., et al. (2000). Environmental thresholds and the empirical reality of state collapse. <em>Antiquity</em> 74:424&ndash;426.</p>
+<p>L&uuml;ning, S., et al. (2019). The Medieval Climate Anomaly in South America. <em>Quaternary International</em> 508:70&ndash;87.</p>
+<p>Kuzminsky, S.C., Snyder, T.J., Tung, T.A. (2020). The limited efficacy of 3D models for teaching students sex estimation based on cranial traits. <em>Int J Osteoarchaeology</em> 30:275&ndash;280.</p>
+<p>Marsh, E.J., et al. (2023). The center cannot hold: a Bayesian chronology for the collapse of Tiwanaku. <em>PLoS ONE</em> 18(11):e0288798.</p>
+<p>NRC (2013). <em>Climate and Social Stress: Implications for Security Analysis.</em> National Academies Press.</p>
+<p>Ortloff, C.R., Kolata, A.L. (1993). Climate and collapse: agro-ecological perspectives on the decline of the Tiwanaku state. <em>J Archaeological Science</em> 20:195&ndash;221.</p>
+<p>Pinker, S. (2011). <em>The Better Angels of Our Nature.</em> Penguin Books.</p>
+<p>Rasmussen, C.E., Williams, C.K.I. (2006). <em>Gaussian Processes for Machine Learning.</em> MIT Press.</p>
+<p>Robbins Schug, G. (2020). A bioarchaeology of structural violence. In: <em>A Companion to the Anthropology of Death.</em> Wiley, pp. 267&ndash;283.</p>
+<p>Scaffidi, B.K., Tung, T.A. (2020). Endemic violence in a pre-Hispanic Andean community: a bioarchaeological study of cranial trauma from the Majes Valley, Peru. <em>Am J Phys Anthropol</em> 172(2):246&ndash;269.</p>
+<p>Snyder, T.J., Arkush, E. (2024). Political organization and gender predict violence in the Andean archaeological record. <em>PNAS</em> 121(44):e2410078121.</p>
+<p>Snyder, T.J., Haas, R. (2023). Climate change intensified violence in the south-central Andean highlands from 1.5 to 0.5 ka. <em>Quaternary Research</em> 115:109&ndash;119.</p>
+<p>Snyder, T.J., Haas, R. (2024). Unstructured satellite survey detects up to 20% of archaeological sites in coastal valleys of southern Peru. <em>PLoS ONE</em> 19(2):e0292272.</p>
+<p>Sofaer, J.R. (2006). <em>The Body as Material Culture.</em> Cambridge University Press.</p>
+<p>Tung, T.A. (2012). <em>Violence, Ritual, and the Wari Empire.</em> University Press of Florida.</p>
+<p>Tung, T.A. (2021). Making and marking maleness and valorizing violence: a bioarchaeological analysis of embodiment in the Andean past. <em>Curr Anthropol</em> 62(S23):S125&ndash;S144.</p>
+<p>Tung, T.A., Knudson, K.J. (2018). Stable isotope analysis of a pre-Hispanic Andean community: reconstructing pre-Wari and Wari era diets in the hinterland of the Wari empire, Peru. <em>Am J Phys Anthropol</em> 165(1):149&ndash;172.</p>
+<p>Tung, T.A., Knudson, K.J. (2011). Identifying locals, migrants, and captives in the Wari heartland. <em>J Anthropol Archaeol</em> 30:247&ndash;261.</p>
+<p>Tung, T.A., Whittemore, A.F., Snyder, T.J. (2024). Dietas de los lactantes y las madres en Conchopata. <em>Chungar&aacute;</em> 56(2):273&ndash;286.</p>
+<p>Wager, S., Athey, S. (2018). Estimation and inference of heterogeneous treatment effects using random forests. <em>JASA</em> 113:1228&ndash;1242.</p>
+<p>Walker, P.L. (2001). A bioarchaeological perspective on the history of violence. <em>Ann Rev Anthropol</em> 30:573&ndash;596.</p>
+<p>Zimmer-Dauphinee, J., Scaffidi, B.K., Tung, T.A. (2020). Andean isoscapes. In: <em>Forensic Science and Humanitarian Action.</em> Wiley, pp. 311&ndash;329.</p>
+</div>
+
+<div class="footer">
+  Draft prepared March 2026 &middot; Not for distribution without PI approval
+</div>
+
+</div>
+</body>
+</html>

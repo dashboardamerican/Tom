@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thomas J. Snyder Research Atlas</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="masthead">
+        <p class="eyebrow">Local Research Dashboard</p>
+        <p class="masthead-note">Built from local papers, supplements, and cleaned working files</p>
+      </div>
+
+      <header class="hero split">
+        <div class="main-column">
+          <p class="eyebrow">Anthropology / Andes / Research Atlas</p>
+          <h1 id="overview-title"></h1>
+          <p id="overview-dek" class="dek"></p>
+          <p id="overview-lede" class="lede"></p>
+          <article class="abstract-card">
+            <p class="margin-label">Abstract</p>
+            <p>
+              This dashboard reads Thomas J. Snyder's work as a cumulative research program.
+              It moves from argument, to chronology, to evidence layers, to the supplements
+              underneath the published claims. The aim is not just to display files, but to
+              show how climate, violence, survey method, and embodied evidence fit together.
+            </p>
+          </article>
+          <div id="hero-stats" class="stat-grid"></div>
+        </div>
+        <aside class="side-column">
+          <div class="margin-card">
+            <p class="margin-label">Reading Path</p>
+            <ol class="toc-list">
+              <li><a href="#theses">Start with the recurring arguments</a></li>
+              <li><a href="#timeline">Then place them in time</a></li>
+              <li><a href="#evidence">Move into the empirical layers</a></li>
+              <li><a href="#datasets">Inspect the underlying datasets</a></li>
+              <li><a href="#provenance">End with provenance and source files</a></li>
+            </ol>
+          </div>
+          <div class="margin-card">
+            <p class="margin-label">Reading Note</p>
+            <p>
+              This site combines full-text papers, CV-derived project titles, and local
+              supplementary datasets. Strongest claims come from the full papers; broader
+              corpus framing is explicitly signposted.
+            </p>
+          </div>
+        </aside>
+      </header>
+
+      <main>
+        <section id="theses" class="section split">
+          <div class="main-column">
+            <div class="section-heading">
+              <p class="section-number">I</p>
+              <p class="eyebrow">Crosscutting Theses</p>
+              <h2>Five arguments running through the corpus</h2>
+              <p class="section-bridge">
+                Begin with the claims before looking at the evidence. This section compresses
+                the corpus into its recurring analytical moves so the rest of the site reads
+                as accumulation rather than as a loose list of projects.
+              </p>
+            </div>
+            <div id="thesis-tabs" class="pill-row"></div>
+            <article id="thesis-card" class="narrative-card"></article>
+            <div id="thesis-evidence" class="evidence-grid"></div>
+            <div id="thesis-works" class="works-grid"></div>
+          </div>
+          <aside class="side-column">
+            <div class="margin-card">
+              <p class="margin-label">Why this frame</p>
+              <p>
+                The point is not to flatten the corpus into a single theory. It is to expose
+                recurring moves: embodiment, calibration, environmental contingency, and
+                uneven political protection.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section id="timeline" class="section split">
+          <div class="main-column">
+            <div class="section-heading">
+              <p class="section-number">II</p>
+              <p class="eyebrow">Corpus Timeline</p>
+              <h2>How the projects accumulate</h2>
+              <p class="section-bridge">
+                Once the arguments are visible, the timeline shows how Snyder's work widens:
+                from teaching and osteology into violence, climate, mobility, and survey
+                method, while keeping the body as a recurring evidentiary anchor.
+              </p>
+            </div>
+            <div id="timeline-chart" class="chart-panel"></div>
+            <div id="work-detail" class="narrative-card"></div>
+          </div>
+          <aside class="side-column">
+            <div class="margin-card">
+              <p class="margin-label">Interpretation</p>
+              <p>
+                The timeline broadens from bones and pedagogy into climate, gender, and
+                remote sensing, but it keeps returning to the same question: what kinds of
+                systems become visible once evidence is anchored in lived bodies?
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section id="evidence" class="section split">
+          <div class="main-column">
+            <div class="section-heading">
+              <p class="section-number">III</p>
+              <p class="eyebrow">Evidence Layers</p>
+              <h2>Violence, climate, and survey performance</h2>
+              <p class="section-bridge">
+                This is the empirical core of the dashboard. The panels below put the main
+                research streams side by side: regional trauma observations, climate-linked
+                violence patterns, and the measured performance of satellite survey.
+              </p>
+            </div>
+            <div id="atlas-controls" class="pill-row"></div>
+            <div id="violence-chart" class="chart-panel"></div>
+            <div class="dual-chart">
+              <div id="climate-chart" class="chart-panel compact"></div>
+              <div id="survey-chart" class="chart-panel compact"></div>
+            </div>
+          </div>
+          <aside class="side-column">
+            <div class="margin-card">
+              <p class="margin-label">Tufte Constraint</p>
+              <p>
+                The charts stay spare on purpose. Density comes from comparison, not from
+                decoration: one map of trauma sites, one climate scatter, one survey
+                performance view.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section id="datasets" class="section split">
+          <div class="main-column">
+            <div class="section-heading">
+              <p class="section-number">IV</p>
+              <p class="eyebrow">Datasets</p>
+              <h2>The archive beneath the argument</h2>
+              <p class="section-bridge">
+                The site treats supplements as first-class evidence. Use this section to move
+                from the published claims back down into the local files, row counts, key
+                fields, and browsable tables.
+              </p>
+            </div>
+            <div id="dataset-cards" class="dataset-grid"></div>
+            <div class="table-toolbar">
+              <label class="table-control">
+                <span>View</span>
+                <select id="table-select"></select>
+              </label>
+              <label class="table-control">
+                <span>Filter</span>
+                <input id="table-search" type="search" placeholder="Search rows" />
+              </label>
+            </div>
+            <div id="table-meta" class="table-meta"></div>
+            <div class="table-wrap">
+              <table>
+                <thead id="table-head"></thead>
+                <tbody id="table-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <aside class="side-column">
+            <div class="margin-card">
+              <p class="margin-label">Archive Logic</p>
+              <p>
+                The supporting files matter because the published claims depend on them.
+                The site treats supplements as first-class objects rather than as appendices
+                hidden behind the prose.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section id="provenance" class="section split section-last">
+          <div class="main-column">
+            <div class="section-heading">
+              <p class="section-number">V</p>
+              <p class="eyebrow">Provenance</p>
+              <h2>What this synthesis is built from</h2>
+              <p class="section-bridge">
+                The closing section makes the synthesis auditable. It marks where the claims
+                come from, which parts rely on full text, and which parts are lighter-touch
+                inferences from local CV and supplement material.
+              </p>
+            </div>
+            <div id="source-notes" class="source-note-list"></div>
+            <div class="source-file-block">
+              <p class="margin-label">Local source files</p>
+              <ul id="source-files" class="source-file-list"></ul>
+            </div>
+          </div>
+          <aside class="side-column">
+            <div class="margin-card">
+              <p class="margin-label">Serving note</p>
+              <p>
+                Serve the project root, then open <code>/site/</code>. The links below point
+                back into the local corpus and supporting files.
+              </p>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="./data/site-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
